@@ -126,3 +126,7 @@ Customize shortcuts through System Settings:
 - Disable all "Spotlight" shortcuts.
 - Change "Mission Control → Mission Control → Move left a space" to "CMD + h"
 - Change "Mission Control → Mission Control → Move left a space" to "CMD + l"
+
+## Dock
+
+`./start.sh macos` puts the applications of `macos/dock` in the Dock, in the order of the file, and skips the ones that are not in `/Applications`. A host can have its own list in `hosts/<host>/macos/dock` (the host is the first label of the hostname); that list replaces the default one.

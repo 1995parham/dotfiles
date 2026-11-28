@@ -1,0 +1,5 @@
+# Applications in the Dock, top to bottom, one name per line (as in /Applications/<name>.app).
+# A host replaces this list with hosts/<host>/macos/dock. A missing application is skipped.
+Daftar
+Ghostty
+Google Chrome

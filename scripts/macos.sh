@@ -13,6 +13,8 @@ usage() {
   '
 }
 
+root=${root:?"root must be set"}
+
 app_exists() {
     local app_path="$1"
     if [ -d "$app_path" ]; then
@@ -191,19 +193,20 @@ main_brew() {
 
     running 'Configuring dock applications'
 
+    # the host's own list replaces the default one
+    local dock_list
+    dock_list="$root/hosts/$(_host_short)/macos/dock"
+    if [ ! -f "$dock_list" ]; then
+        dock_list="$root/macos/dock"
+    fi
+    msg "dock applications from ${dock_list#"$root/"}"
+
     defaults write com.apple.dock persistent-apps -array
-    if [[ "$USER" == "parham" ]]; then
-        add_to_dock_if_exists "/Applications/Kitty.app"
-        add_to_dock_if_exists "/Applications/Firefox.app"
-    else
-        add_to_dock_if_exists "/Applications/iTerm.app"
-    fi
-    if [[ "$USER" == "parham" ]]; then
-        add_to_dock_if_exists "/Applications/Google Chrome.app"
-        add_to_dock_if_exists "/Applications/Daftar.app"
-    else
-        add_to_dock_if_exists "/Applications/Google Chrome.app"
-    fi
+    local app
+    while IFS= read -r app || [ -n "$app" ]; do
+        [[ -z "$app" || "$app" == \#* ]] && continue
+        add_to_dock_if_exists "/Applications/$app.app"
+    done <"$dock_list"
 
     # Dock position on screen
     # options: left, bottom, right
