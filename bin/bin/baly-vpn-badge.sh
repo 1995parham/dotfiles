@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 # tmux status badge for Baly (Iraq): can this Mac reach Baly's GitLab?
 #
-#   🚕 IQ 🟢   a tunnel routes Baly and gitlab.baly.services answers
-#   🚕 IQ 🔴   a tunnel routes Baly, but GitLab does not answer
-#   (nothing)  no tunnel routes Baly
+#   green pill "🚕 IQ"  a tunnel routes Baly and gitlab.baly.services answers
+#   red pill "🚕 IQ"    a tunnel routes Baly, but GitLab does not answer
+#   (nothing)           no tunnel routes Baly
+#
+# The pill is the shape status-bar.conf gives the session and the hostname: the
+# Nerd Font half circles U+E0B6 and U+E0B4 around a block in the palette's
+# green (#d2fc9e) or the bell's red (#ff5c7a). tmux reads the #[...] styles in
+# the output of #(...).
 #
 # Two VPNs route Baly's 10.40.0.0/16: the Baly OpenVPN (vpn-baly, a 10.40/16
 # route) and the Snapp Cisco VPN (snapp-vpn, a 10.40/15 route). The Snapp VPN
@@ -21,8 +26,12 @@ probe_port=${BALY_VPN_PROBE_PORT:-443}
 iface=$(route -n get "$probe_host" 2>/dev/null | awk '$1 == "interface:" {print $2}')
 [[ "$iface" == utun* ]] || exit 0
 
+pill() {
+    printf '#[fg=%s]\xee\x82\xb6#[fg=colour235 bg=%s bold] 🚕 IQ #[fg=%s bg=default nobold]\xee\x82\xb4 \n' "$1" "$1" "$1"
+}
+
 if nc -z -G 2 -w 2 "$probe_host" "$probe_port" >/dev/null 2>&1; then
-    printf '🚕 IQ 🟢 \n'
+    pill '#d2fc9e'
 else
-    printf '🚕 IQ 🔴 \n'
+    pill '#ff5c7a'
 fi
