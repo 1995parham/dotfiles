@@ -4,8 +4,18 @@
 _github_release_get_latest_version() {
     local repo=$1
 
+    # Without a token the API allows 60 calls an hour per address, and a shared
+    # CI runner often has none left (403). GitHub Actions passes its job token
+    # as GITHUB_TOKEN; gh users have GH_TOKEN.
+    local token=${GITHUB_TOKEN:-${GH_TOKEN:-}}
+    local auth=()
+    if [[ -n "${token}" ]]; then
+        auth=(-H "Authorization: Bearer ${token}")
+    fi
+
     local version
-    version=$(curl -fsSL "https://api.github.com/repos/${repo}/releases/latest" |
+    # ${auth[@]+...}: an empty array under set -u fails on bash 3.2 (macOS)
+    version=$(curl -fsSL ${auth[@]+"${auth[@]}"} "https://api.github.com/repos/${repo}/releases/latest" |
         grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
 
     if [[ -z "${version}" ]]; then
