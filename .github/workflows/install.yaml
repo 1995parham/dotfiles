@@ -3,6 +3,12 @@ name: install
 on:
     push:
 
+# require_github_release (scripts/lib/github.sh) asks the GitHub API for the
+# latest release; without a token a shared runner often hits the hourly limit
+# and the job fails with a 403.
+env:
+    GITHUB_TOKEN: ${{ github.token }}
+
 jobs:
     basic-ubuntu:
         runs-on: ubuntu-latest
