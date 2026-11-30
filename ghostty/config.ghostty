@@ -68,6 +68,12 @@ macos-titlebar-style = tabs
 # Restore windows, tabs, splits and their directories after every quit.
 window-save-state = always
 
+# A new tab starts in the home directory, not in the directory of the focused
+# tab. working-directory is only the fallback, so both lines are needed. New
+# windows and splits still inherit the directory.
+working-directory = home
+tab-inherit-working-directory = false
+
 # Close a tab or a window without a question.
 confirm-close-surface = false
 
