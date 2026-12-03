@@ -1,0 +1,63 @@
+# Elabrava. These are all of the app's settings; the app reads this
+# file when it starts. A key that is missing or not valid takes its
+# default, and the app says which keys it did not take.
+
+[font]
+# A font family. Empty, or a family that is not installed, is
+# JetBrains Mono, which the app carries. Persian and Arabic letters
+# come from Vazir Code and the icons of prompts from Symbols Nerd
+# Font Mono, which the app also carries.
+family = "JetBrains Mono"
+# The size of the text, in points.
+size = 14.0
+
+[window]
+# The space between the window's edge and the text, in points.
+padding = 12
+
+[terminal]
+# The lines of output a terminal keeps above the screen, for the
+# mouse wheel, the trackpad and Shift-Page Up to scroll back to. 0
+# keeps none.
+scrollback = 10000
+
+[shell]
+# The program a new tab starts; empty is $SHELL, else /bin/zsh.
+command = ""
+
+[notifications]
+# Show what a program asks for with OSC 9 or OSC 777 as a macOS
+# notification.
+desktop = true
+
+[agent]
+# A control socket, so an agent (Claude Code, a script) can open a
+# terminal, type in it and read its screen: `Elabrava ctl` and
+# `Elabrava mcp`. Any program of your user can then drive your shells.
+socket = true
+
+[folders]
+# When a program says "Operation not permitted" because macOS keeps a
+# "no" for Desktop, Documents or Downloads, forget that answer for
+# Elabrava and ask again, so the dialog comes back.
+ask_again = true
+
+[keyboard]
+# Which Option key types as Alt (Meta), so Option-B sends ESC b for
+# the shell and Emacs: "left", "right", "both" or "none". The other
+# Option key keeps macOS's own characters, such as the Persian
+# layout's.
+option_as_alt = "left"
+
+# The colours: "Costa Brava", sand on a night sea. Each is "#rrggbb".
+[theme]
+background = "#0b1a24"
+foreground = "#e8e1d3"
+cursor = "#f2a65a"
+# Over the selected text: "#rrggbbaa", where "aa" is how much it
+# covers (00 none, ff all).
+selection = "#e8d5a859"
+# The 16 colours programs ask for by number: black, red, green,
+# yellow, blue, magenta, cyan, white, then the bright eight. The list
+# stays on one line.
+palette = ["#132835", "#e0605a", "#7cc28a", "#f2c46d", "#4fa3d9", "#c983c9", "#5cc8c0", "#d9d2c5", "#2e4a5c", "#ff7b6e", "#9be0a6", "#ffd98a", "#7cc0f0", "#e6a3e6", "#86e3da", "#fbf7ee"]
