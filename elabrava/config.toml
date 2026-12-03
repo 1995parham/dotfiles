@@ -101,7 +101,8 @@ hide_on_blur = true
 # "system" follows the macOS appearance: "Costa Brava Night" when
 # it is dark and "Costa Brava Day" when it is light. "light" and
 # "dark" keep one of them.
-mode = "system"
+# naz has no light variant: keep it when macOS is light too.
+mode = "dark"
 # background, foreground, cursor, selection and palette set here,
 # as files from before the light theme have them, change the dark
 # theme only.
@@ -109,16 +110,18 @@ mode = "system"
 # The colours of each theme. Each is "#rrggbb"; a key that is missing
 # keeps the theme's own colour.
 [theme.dark]
-background = "#0b1a24"
-foreground = "#e8e1d3"
-cursor = "#f2a65a"
+# naz, the palette of naz.vim (1995parham/naz.vim), as Ghostty has it in
+# ghostty/themes/naz: vim and the CLI tools share one set of colours.
+background = "#323232"
+foreground = "#e8e8e3"
+cursor = "#f92772"
 # Over the selected text: "#rrggbbaa", where "aa" is how much it
-# covers (00 none, ff all).
-selection = "#e8d5a859"
+# covers (00 none, ff all). naz's Visual background.
+selection = "#575b61ff"
 # The 16 colours programs ask for by number: black, red, green,
 # yellow, blue, magenta, cyan, white, then the bright eight. The list
 # stays on one line.
-palette = ["#132835", "#e0605a", "#7cc28a", "#f2c46d", "#4fa3d9", "#c983c9", "#5cc8c0", "#d9d2c5", "#2e4a5c", "#ff7b6e", "#9be0a6", "#ffd98a", "#7cc0f0", "#e6a3e6", "#86e3da", "#fbf7ee"]
+palette = ["#211f1c", "#e73c50", "#8ad000", "#e6db74", "#00bfff", "#f92772", "#66d9ef", "#e8e8e3", "#575b61", "#ff6347", "#7fff00", "#fd9720", "#198cff", "#ee82ee", "#00ced1", "#ffffff"]
 
 [theme.light]
 background = "#f4ead5"
