@@ -47,7 +47,8 @@ digest_time = "09:00"
 [terminal]
 # Empty is the login shell in $SHELL.
 shell = ""
-font_size = 13
+# The same size as Elabrava's font.size.
+font_size = 14
 
 
 [home]
