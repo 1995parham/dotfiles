@@ -16,9 +16,11 @@
 # JetBrains Mono, which the app carries. Persian and Arabic letters
 # come from Vazir Code and the icons of prompts from Symbols Nerd
 # Font Mono, which the app also carries.
-# Maple Mono NF, as in Ghostty and Alacritty. Elabrava has no style
-# key, so it takes Regular where they take Medium.
-family = "Maple Mono NF"
+# Maple Mono, the face of Ghostty and Alacritty. Elabrava carries it
+# since 0.4.4, so it needs no install; its plain build is enough, as
+# Elabrava draws the icons with Symbols Nerd Font Mono. Elabrava has no
+# style key, so it takes Regular where they take Medium.
+family = "Maple Mono"
 # The size of the text, in points.
 size = 13.0
 
