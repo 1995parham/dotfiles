@@ -6,7 +6,7 @@
 # a change with a key that is not valid is not taken at all. Either
 # way the app says which keys are wrong.
 #
-# Written from `Elabrava --print-config` of 0.5.0, with our values.
+# Written from `Elabrava --print-config` of 0.5.1, with our values.
 # Elabrava reads one setting on one line: a list split over lines (as a
 # TOML formatter writes it) makes each of its lines unreadable, and then
 # the app refuses the whole change. scripts/elabrava.sh checks for this.
@@ -189,6 +189,17 @@ hide_on_blur = true
 # a new shell in its folder (the home folder when the folder is
 # gone). Programs and their output are not kept.
 restore = true
+
+[tmux]
+# Each tab is a tmux client of one session of tmux's default server,
+# and tmux is as in any terminal: its prefix, status bar, copy mode
+# and popups. At launch a tab opens for each session, in place of
+# [session] restore, and ⌘T asks for the name of a session to open
+# or make. Closing a tab detaches its client; the session goes on.
+# On: a tab per session, with Ctrl+Space and the status bar as before.
+tabs = true
+# The session to make at launch when tmux has none.
+session = "Main"
 
 [images]
 # Show the images a program sends with the kitty graphics protocol,
