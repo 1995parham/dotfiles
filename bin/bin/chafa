@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# chafa, with the image format for Elabrava. chafa does not know Elabrava, and
+# in a tmux pane it sees only tmux, so it would draw text blocks. Elabrava
+# draws kitty graphics; through tmux they go in its passthrough, as Unicode
+# placeholder cells that stay right when tmux redraws (allow-passthrough on in
+# tmux.conf). Elsewhere chafa finds the terminal itself. An option given on the
+# command line wins over these.
+#
+# ~/bin is first on PATH (zsh/zshrc.shared), so this runs for every chafa: a
+# shell, a script, a tmuxp layout's logo.
+set -euo pipefail
+
+real=""
+IFS=: read -ra folders <<<"$PATH"
+for folder in "${folders[@]}"; do
+    if [[ -x "$folder/chafa" && ! "$folder/chafa" -ef "${BASH_SOURCE[0]}" ]]; then
+        real="$folder/chafa"
+        break
+    fi
+done
+if [[ -z "$real" ]]; then
+    echo "chafa: not installed (./start.sh env installs it)" >&2
+    exit 127
+fi
+
+options=()
+if [[ -n "${ELABRAVA_SOCKET:-}" || "${TERM_PROGRAM:-}" == Elabrava ]]; then
+    options+=(--format=kitty)
+    [[ -z "${TMUX:-}" ]] || options+=(--passthrough=tmux)
+fi
+
+exec "$real" ${options[@]+"${options[@]}"} "$@"

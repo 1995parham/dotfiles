@@ -22,6 +22,13 @@ export ZSH=$HOME/.oh-my-zsh
 # if you come from bash you might have to change your $PATH.
 path=('/usr/local/bin' $path)
 
+# ~/bin (the dotfiles' bin/bin) goes first, here and not in zshenv, because
+# macOS's path_helper (/etc/zprofile) and `brew shellenv` (~/.zprofile) put
+# their folders in front again: its chafa wraps the package manager's. No other
+# name in it is a command elsewhere. typeset -U keeps one copy of each folder.
+typeset -U path
+path=($HOME/bin(N-/) $path)
+
 # load starship command prompt if it is available
 # and use zsh theme as fallback.
 if command -v starship >/dev/null 2>&1; then
@@ -188,20 +195,6 @@ function def() {
 			less -FRX
 	fi
 }
-
-# chafa does not know Elabrava, and in a tmux pane it sees only tmux, so it
-# falls back to text blocks. Elabrava draws kitty graphics; through tmux they
-# go in its passthrough, as Unicode placeholder cells that stay right when tmux
-# redraws (allow-passthrough on in tmux.conf). An option given after these wins.
-if [[ -n "${ELABRAVA_SOCKET:-}" ]]; then
-	function chafa() {
-		if [[ -n "${TMUX:-}" ]]; then
-			command chafa --format=kitty --passthrough=tmux "$@"
-		else
-			command chafa --format=kitty "$@"
-		fi
-	}
-fi
 
 # set personal aliases
 # for a full list of active aliases, run `alias`.
