@@ -6,7 +6,7 @@
 # a change with a key that is not valid is not taken at all. Either
 # way the app says which keys are wrong.
 #
-# Written from `Elabrava --print-config` of 0.5.2, with our values.
+# Written from `Elabrava --print-config` of 0.5.3, with our values.
 # Elabrava reads one setting on one line: a list split over lines (as a
 # TOML formatter writes it) makes each of its lines unreadable, and then
 # the app refuses the whole change. scripts/elabrava.sh checks for this.
@@ -205,6 +205,10 @@ tabs = true
 # The session to make at launch when tmux has none, and the one an
 # ssh tab attaches to on its host (or makes there).
 session = "Main"
+# A tmuxp layout (its file's name without .yaml) that makes the
+# session at launch when no session runs; empty makes a plain one.
+# main is this host's layout (tmuxp/main.yaml, linked by install.sh).
+layout = "main"
 
 [images]
 # Show the images a program sends with the kitty graphics protocol,
