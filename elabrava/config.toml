@@ -22,7 +22,7 @@
 # style key, so it takes Regular where they take Medium.
 family = "Maple Mono"
 # The size of the text, in points.
-size = 13.0
+size = 12.0
 
 [window]
 # The space between the window's edge and the text, in points.
