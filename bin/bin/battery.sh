@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Battery charge for tmux's status-right, with a Nerd Font icon that follows
-# the level (this replaces the battery cell of wezterm.lua's status bar).
+# the level.
 # Prints nothing on a machine without a battery. The colour follows the level,
 # as a tmux style (#[fg=...]): mint on AC, green from 50%, yellow from 20%, red
 # below that.

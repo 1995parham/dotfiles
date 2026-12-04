@@ -6,8 +6,8 @@
 # ╚██████╔╝██║  ██║╚██████╔╝███████║   ██║      ██║      ██║
 #  ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝      ╚═╝      ╚═╝
 # A fast, native terminal emulator: https://ghostty.org/
-# Written against Ghostty 1.4. What WezTerm did that Ghostty cannot is at the
-# end of this file.
+# Written against Ghostty 1.4. What Ghostty cannot do is at the end of this
+# file.
 #
 #   ghostty +validate-config        check this file
 #   ghostty +explain-config <key>   documentation for one option
@@ -151,8 +151,8 @@ command-palette-entry = title:"Snapp VPN: Status",description:"Tunnel state and 
 # Not in Ghostty
 # ===========================================================================
 #
-# Ghostty has no scripting and no status bar. What WezTerm's right status
-# showed is on the tmux status lines (tmux/tmux/status-bar.conf):
+# Ghostty has no scripting and no status bar. The status is on the tmux
+# status lines (tmux/tmux/status-bar.conf):
 #   - the Jalali date and the world clocks   bin/bin/worldclock.sh
 #   - the battery                            bin/bin/battery.sh
 #   - the VPN badges, Snapp included         tmux/tmux/platform-macos.conf,
@@ -161,6 +161,6 @@ command-palette-entry = title:"Snapp VPN: Status",description:"Tunnel state and 
 # No replacement:
 #   - the navi split on cmd+n (cmd+n stays "new window")
 #   - bidi: Ghostty draws right-to-left text in logical order, so Farsi reads
-#     backwards. WezTerm's bidi_enabled has no counterpart; Elabrava
-#     (elabrava/config.toml) is the terminal for Persian text.
+#     backwards. Elabrava (elabrava/config.toml) is the terminal for
+#     Persian text.
 #   - custom hyperlink and quick-select patterns (`link` cannot be set yet)

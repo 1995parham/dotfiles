@@ -208,7 +208,7 @@ session = "Main"
 
 [images]
 # Show the images a program sends with the kitty graphics protocol,
-# such as `kitty +kitten icat`, `chafa` or `yazi`. false drops every
+# such as `chafa` or `yazi`. false drops every
 # image and tells programs the terminal has none.
 enabled = true
 # The memory the images of one screen may take, in MiB; past it the

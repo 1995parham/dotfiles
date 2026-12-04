@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 #
-# The date and world clocks of tmux's status line 3 (status-bar.conf). This is
-# the right status that wezterm.lua drew in Lua, moved here because Ghostty has
-# no status bar:
+# The date and world clocks of tmux's status line 3 (status-bar.conf). They live
+# in tmux because Ghostty has no status bar:
 #
 #    Thu 19 Nov 2026 · 28 Aba 1405    Tehran 03:11    Madrid 00:41    New York 18:41
 #
