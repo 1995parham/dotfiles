@@ -75,6 +75,8 @@ TERM xterm-256color
 TERM xterm-256color-italic
 TERM xterm-88color
 TERM xterm-color
+TERM xterm-elabrava
+TERM xterm-ghostty
 TERM xterm-debian
 TERM xterm-termite
 

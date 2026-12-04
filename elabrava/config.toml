@@ -6,7 +6,7 @@
 # a change with a key that is not valid is not taken at all. Either
 # way the app says which keys are wrong.
 #
-# Written from `Elabrava --print-config` of 0.4.7, with our values.
+# Written from `Elabrava --print-config` of 0.5.0, with our values.
 # Elabrava reads one setting on one line: a list split over lines (as a
 # TOML formatter writes it) makes each of its lines unreadable, and then
 # the app refuses the whole change. scripts/elabrava.sh checks for this.
@@ -113,6 +113,11 @@ read = "deny"
 copy_on_select = false
 # Show "Copied N characters" in the tab for a moment after a copy.
 notice = false
+# Ask before a paste that could run commands: text with a line end
+# (or a control character) for a program that did not turn on
+# bracketed paste, or text that holds the end of one (ESC [201~).
+# In tmux the active pane's own mode decides.
+paste_protection = true
 
 [keyboard]
 # Which Option key types as Alt (Meta), so Option-B sends ESC b for
@@ -142,6 +147,12 @@ enabled = true
 # A command that runs longer than this, in seconds, and ends while
 # its tab is not in front gives a notification. 0 turns it off.
 notify_after = 10
+# A host you reach with ssh does not know Elabrava's terminfo entry
+# (xterm-elabrava), so zsh's ssh gives it TERM=xterm-256color. true
+# installs the entry in the host's ~/.terminfo with tic on the first
+# connection, and then gives it xterm-elabrava.
+# Off: the servers stay as they are, and xterm-256color is enough there.
+ssh_terminfo = false
 
 [search]
 # The find bar (Command-F): the colour over each match, and over the
