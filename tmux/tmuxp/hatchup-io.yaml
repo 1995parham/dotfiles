@@ -6,7 +6,7 @@ windows:
       start_directory: ~/Downloads
       panes:
           - shell_command:
-                - chafa $DOTFILES_ROOT/companies/hatchup-io.png --size 80 --clear -f symbols | less
+                - ~/.config/tmuxs/visible.sh && chafa $DOTFILES_ROOT/companies/hatchup-io.png --size 80 --clear
           - focus: true
           - pane
           - pane
