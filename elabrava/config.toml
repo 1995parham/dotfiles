@@ -6,7 +6,7 @@
 # a change with a key that is not valid is not taken at all. Either
 # way the app says which keys are wrong.
 #
-# Written from `Elabrava --print-config` of 0.4.5, with our values.
+# Written from `Elabrava --print-config` of 0.4.6, with our values.
 # Elabrava reads one setting on one line: a list split over lines (as a
 # TOML formatter writes it) makes each of its lines unreadable, and then
 # the app refuses the whole change. scripts/elabrava.sh checks for this.
@@ -32,16 +32,6 @@ padding = 12
 opacity = 1.0
 # Blur what is under the window, when opacity is below 1.0.
 blur = false
-# The colour of the title bar and the tab bar, as "#rrggbb", for
-# example "#000000". Empty keeps the macOS look.
-titlebar = "#000000"
-# The selected tab's colour and the other tabs' titles, as
-# "#rrggbb", for example "#fd9720". Empty keeps the macOS look.
-tab_accent = ""
-# The selected tab's title only, as "#rrggbb", for example
-# "#fd9720". It goes over tab_accent. Empty leaves the title to
-# tab_accent, or to the macOS look.
-tab_selected_title = "#fd9720"
 
 [terminal]
 # The lines of output a terminal keeps above the screen, for the
