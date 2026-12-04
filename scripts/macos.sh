@@ -253,7 +253,7 @@ main_brew() {
     defaults write com.apple.menuextra.clock ShowSeconds -bool false
 
     # Set timeserver and system timezone
-    sudo systemsetup -settimezone GMT
+    sudo systemsetup -settimezone Europe/Madrid
     sudo systemsetup -setusingnetworktime on
     sudo systemsetup -setnetworktimeserver pool.ntp.org
 
