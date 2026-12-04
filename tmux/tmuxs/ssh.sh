@@ -1,14 +1,27 @@
 #!/usr/bin/env bash
 set -e
 
-host=$(
-    # shellcheck disable=2046
-    grep '^Host' $(fd . ~/.ssh) 2>/dev/null | grep -v '[?*]' | cut -d ' ' -f 2- | sort -u |
-        fzf --color=fg:#ffa500,hl:#a9a9a9,prompt:#adff2f,separator:#ffe983,info:#ffe2ec
-)
+# The hosts of ~/.ssh/config and the files it includes, one for each Host line:
+# its first name that is not a pattern, as Elabrava's ⌘T lists them. A line
+# such as "Host death-star.home.1995parham.me 192.168.78.4" is one host.
+ssh_hosts() {
+    local configs=("$HOME/.ssh/config") pattern
+    while read -r _ pattern; do
+        pattern="${pattern/#\~/$HOME}"
+        [[ "$pattern" == /* ]] || pattern="$HOME/.ssh/$pattern"
+        # shellcheck disable=2206
+        configs+=($pattern)
+    done < <(grep -i '^[[:space:]]*include[[:space:]]' "$HOME/.ssh/config" 2>/dev/null)
 
-# Elabrava opens a tab through its control socket; the tab runs the line with
-# $SHELL -c and closes when it ends. It opens behind the current tab.
+    cat "${configs[@]}" 2>/dev/null |
+        awk 'tolower($1) == "host" { for (i = 2; i <= NF; i++) if ($i !~ /[*?!]/) { if (!seen[$i]++) print $i; break } }'
+}
+
+host=$(ssh_hosts | fzf --color=fg:#ffa500,hl:#a9a9a9,prompt:#adff2f,separator:#ffe983,info:#ffe2ec)
+
+# Elabrava shows the host's tab, or opens one with ssh and tmux on the host,
+# as its ⌘T does ([tmux] tabs). Without the tmux tabs it opens a tab with ssh
+# through its control socket; the tab runs the line with $SHELL -c.
 elabrava_ctl=/Applications/Elabrava.app/Contents/MacOS/Elabrava
 
 # Ghostty has no CLI for opening a tab; on macOS it is scripted with
@@ -39,7 +52,8 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     eval "$(tmux show-environment -s "GHOSTTY_RESOURCES_DIR" 2>/dev/null || true)"
 
     if [[ -n "${ELABRAVA_SOCKET:+set}" ]] && [[ -x "${elabrava_ctl}" ]]; then
-        "${elabrava_ctl}" ctl open "command=ssh $(printf '%q' "$host")" >/dev/null
+        "${elabrava_ctl}" ctl session "host=${host}" >/dev/null ||
+            "${elabrava_ctl}" ctl open "command=ssh $(printf '%q' "$host")" >/dev/null
     elif [[ -n "${GHOSTTY_RESOURCES_DIR:+set}" ]]; then
         ghostty_new_tab "ssh $host" "ssh @ $host"
     fi
@@ -65,7 +79,7 @@ else
             tmux new-session -s "$new_session" -d -n 'scratch' -c "$HOME/Downloads"
             current_session="$new_session"
         else
-            return 0
+            exit 0
         fi
     fi
 

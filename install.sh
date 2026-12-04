@@ -81,11 +81,13 @@ install-tmux() {
     configfile "tmuxs" "" "tmux"
     configfile "tmuxp" "" "tmux"
 
+    # main.yaml is this host's Main layout. The layouts of every host are in
+    # hosts/, a folder tmuxp and Elabrava's ⌘T do not list, so only main shows.
     local host="${HOSTNAME%%.*}"
-    if [ -f "$root/tmux/tmuxp/$host.yaml" ]; then
-        ln -sf "$host.yaml" "$root/tmux/tmuxp/main.yaml"
+    if [ -f "$root/tmux/tmuxp/hosts/$host.yaml" ]; then
+        ln -sfn "hosts/$host.yaml" "$root/tmux/tmuxp/main.yaml"
     else
-        ln -sf "_default.yaml" "$root/tmux/tmuxp/main.yaml"
+        ln -sfn "hosts/_default.yaml" "$root/tmux/tmuxp/main.yaml"
     fi
 }
 

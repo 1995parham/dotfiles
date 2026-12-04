@@ -3,8 +3,9 @@ set -euo pipefail
 
 config_dir="$HOME/.config/tmuxp"
 
-# Find all yaml files
-mapfile -t yaml_files < <(fd -e yaml . "$config_dir" 2>/dev/null || find "$config_dir" -name "*.yaml" 2>/dev/null)
+# Find all yaml files; hosts/ holds each host's Main layout, which main.yaml
+# links to, so only the top level is listed (as tmuxp and Elabrava do)
+mapfile -t yaml_files < <(fd -e yaml --max-depth 1 . "$config_dir" 2>/dev/null || find "$config_dir" -maxdepth 1 -name "*.yaml" 2>/dev/null)
 
 if [ ${#yaml_files[@]} -eq 0 ]; then
     echo "No tmuxp config files found in $config_dir" >&2
@@ -75,21 +76,22 @@ APPLESCRIPT
 
 # using commands are better because tmux can be shared between different
 # terminal emulators and this will mess up the environment variables.
-cmd="tmuxp load \"$path\" -y -d && tmux a -t \"$layout\""
+# tmuxp loads the layout only when its session does not run, then the tab
+# attaches either way (as Elabrava's ⌘T does).
+cmd="$(printf 'tmux has-session -t %q 2>/dev/null || tmuxp load -y -d %q; exec tmux new-session -A -s %q' "=$layout" "$path" "$layout")"
 
 if [[ "${OSTYPE}" == "darwin"* ]]; then
     bash_path="$(command -v bash)"
     current_terminal=$(detect_terminal)
 
-    echo "$current_terminal"
-
     elabrava_ctl=/Applications/Elabrava.app/Contents/MacOS/Elabrava
     if [[ "$current_terminal" == "elabrava" ]] && [[ -x "$elabrava_ctl" ]]; then
-        echo "$cmd"
-        # the tab runs the line with $SHELL -c, and opens behind the current tab
-        "$elabrava_ctl" ctl open "command=$(printf '%q -ilc %q' "$bash_path" "$cmd")" >/dev/null
+        # Elabrava shows the session's tab, or opens one that loads the layout
+        # ([tmux] tabs); without the tmux tabs, a tab that runs the line with
+        # $SHELL -c
+        "$elabrava_ctl" ctl session "layout=$(basename "$path" .yaml)" >/dev/null ||
+            "$elabrava_ctl" ctl open "command=$(printf '%q -ilc %q' "$bash_path" "$cmd")" >/dev/null
     elif [[ "$current_terminal" == "ghostty" ]]; then
-        echo "$cmd"
         ghostty_new_tab "$(printf '%q -ilc %q' "$bash_path" "$cmd")"
     else
         # Fallback: run directly if no supported terminal emulator detected

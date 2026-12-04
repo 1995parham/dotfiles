@@ -52,6 +52,7 @@ if [ -n "$sub_project" ]; then
     project="$project/$sub_project"
 fi
 current_session="$(tmux display-message -p '#S')"
+client_session="$current_session"
 
 sessions=$(tmux list-sessions 2>/dev/null | sed 's/: .*$//' || echo "")
 
@@ -184,3 +185,10 @@ tmux send-keys -t "$current_session:$name.0" "clear && onefetch" Enter
 tmux send-keys -t "$current_session:$name.1" "clear && tokei" Enter
 tmux send-keys -t "$current_session:$name.2" "nvim" Enter
 tmux select-pane -t "$current_session:$name.0"
+
+# Elabrava ([tmux] tabs) shows each session in a tab of its own, so a window
+# made in another session shows in that session's tab (opened when it has none).
+elabrava_ctl=/Applications/Elabrava.app/Contents/MacOS/Elabrava
+if [[ "$current_session" != "$client_session" && -n "${ELABRAVA_SOCKET:-}" && -x "$elabrava_ctl" ]]; then
+    "$elabrava_ctl" ctl session "name=$current_session" >/dev/null || true
+fi

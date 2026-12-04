@@ -1,6 +1,7 @@
 #!/bin/bash
 
-layout_yamls="$(fd .\.yaml "$HOME/.config/tmuxp" | sort -r)"
+# hosts/ holds each host's Main layout, which main.yaml links to
+layout_yamls="$(fd --max-depth 1 .\.yaml "$HOME/.config/tmuxp" | sort -r)"
 
 if [ $# -gt 0 ]; then
     # shellcheck disable=2086
