@@ -26,6 +26,17 @@ main() {
     # config.toml; Elabrava only reads it, so the whole folder is linked.
     configfile elabrava
 
+    # Elabrava reads one setting on one line, and refuses a whole change with an unreadable line:
+    # a list that a TOML formatter splits over lines is the usual cause.
+    local unreadable
+    unreadable=$(grep -nvE '^[[:space:]]*($|#|\[[a-z_.]+\][[:space:]]*$|[a-z_]+[[:space:]]*=[[:space:]]*[^[:space:]])' \
+        "${root}/elabrava/config.toml" || true)
+    if [[ -n "${unreadable}" ]]; then
+        msg "Elabrava cannot read these lines of config.toml, put each setting on one line:" 'error'
+        msg "${unreadable}" 'error'
+        return 1
+    fi
+
     local elabrava_bin=/Applications/Elabrava.app/Contents/MacOS/Elabrava
     if [[ ! -x "${elabrava_bin}" ]]; then
         msg 'Elabrava.app not found in /Applications, nothing more to do' 'notice'

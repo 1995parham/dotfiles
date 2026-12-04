@@ -5,15 +5,22 @@
 # default. At launch a key that is not valid takes its default too;
 # a change with a key that is not valid is not taken at all. Either
 # way the app says which keys are wrong.
+#
+# Written from `Elabrava --print-config` of 0.4.3, with our values.
+# Elabrava reads one setting on one line: a list split over lines (as a
+# TOML formatter writes it) makes each of its lines unreadable, and then
+# the app refuses the whole change. scripts/elabrava.sh checks for this.
 
 [font]
 # A font family. Empty, or a family that is not installed, is
 # JetBrains Mono, which the app carries. Persian and Arabic letters
 # come from Vazir Code and the icons of prompts from Symbols Nerd
 # Font Mono, which the app also carries.
-family = "JetBrains Mono"
+# Maple Mono NF, as in Ghostty and Alacritty. Elabrava has no style
+# key, so it takes Regular where they take Medium.
+family = "Maple Mono NF"
 # The size of the text, in points.
-size = 14.0
+size = 13.0
 
 [window]
 # The space between the window's edge and the text, in points.
@@ -58,6 +65,43 @@ socket = true
 # Elabrava and ask again, so the dialog comes back.
 ask_again = true
 
+[bell]
+# What a program's bell (^G) does. At most one ring in half a second
+# acts. A short flash of the terminal; with Reduce Motion, a frame
+# that does not fade.
+visual = true
+# The macOS alert sound.
+sound = true
+# For a tab that is not in front: one bounce of the Dock icon, and a
+# bell in the tab's title until you show the tab.
+attention = true
+
+[agent_status]
+# Take a program's status reports (OSC 7501): a coding agent or a
+# build says it is working, done, blocked on you or failed. The tab's
+# title shows a mark (● working, ✓ done, ✋ asks permission, ❓ asks
+# a question, 🔑 needs a login, ❗ error) and `ctl list` the status.
+enabled = true
+# A notification when a program in a tab that is not in front becomes
+# blocked or done (also needs [notifications] desktop).
+notify = true
+
+[clipboard]
+# A program in a tab (tmux with set-clipboard on, vim or a shell over
+# ssh) may put text on the clipboard with OSC 52: "allow" or "deny".
+# Up to 1 MiB of text; only the standard clipboard, never X11's
+# selection or primary selection.
+write = "allow"
+# A program may read the clipboard with OSC 52: "deny", "ask" (a
+# sheet on the tab's window asks you each time, and the program gets
+# the text only after you allow it) or "allow". A program that reads
+# the clipboard can send it anywhere, also from another machine.
+read = "deny"
+# Copy a selection as soon as the mouse button goes up.
+copy_on_select = false
+# Show "Copied N characters" in the tab for a moment after a copy.
+notice = false
+
 [keyboard]
 # Which Option key types as Alt (Meta), so Option-B sends ESC b for
 # the shell and Emacs: "left", "right", "both" or "none". The other
@@ -71,6 +115,12 @@ option_as_alt = "left"
 # text. Only http, https and mailto open; a file on this Mac shows in
 # the Finder. false turns off the underline and the click.
 enabled = true
+
+[mouse]
+# Hide the pointer while you type in a terminal; it shows again when
+# the mouse moves.
+hide_while_typing = true
+
 [shell_integration]
 # Start zsh with Elabrava's hooks, with no change to your own files:
 # zsh then tells the terminal its folder (a new tab opens there, and
@@ -87,6 +137,13 @@ notify_after = 10
 match = "#f2c46d4d"
 current = "#f2a65ab3"
 
+[command_output]
+# With the shell integration, each tab keeps its last 100 commands
+# and their output: Edit > Copy Output of Last Command
+# (Option-Command-C), and `Elabrava ctl output`. A thin mark in the
+# left padding shows each prompt, red when its command failed.
+marks = true
+
 [quick_terminal]
 # A terminal that a global hotkey slides down from the top of the
 # screen with the pointer, and the same hotkey hides; its shell keeps
@@ -102,6 +159,41 @@ hotkey = "ctrl+`"
 height = 0.4
 # Hide the panel when you click another window or app.
 hide_on_blur = true
+
+[session]
+# Save the windows and their tabs when Elabrava quits, and open them
+# again at the next launch: each window where it was, each tab with
+# a new shell in its folder (the home folder when the folder is
+# gone). Programs and their output are not kept.
+restore = true
+
+[images]
+# Show the images a program sends with the kitty graphics protocol,
+# such as `kitty +kitten icat`, `chafa` or `yazi`. false drops every
+# image and tells programs the terminal has none.
+enabled = true
+# The memory the images of one screen may take, in MiB; past it the
+# oldest image goes. A change applies to every terminal at once.
+memory_limit = 320
+
+[cursor]
+# The cursor's shape: "block", "bar" or "underline". A program may
+# set its own (Neovim's insert mode, zsh's vi mode); a reset goes
+# back to this one. A window that is not in front shows the outline
+# of a block.
+style = "block"
+# Blink the cursor. It stays solid while you type, in a window that
+# is not in front and with Reduce Motion.
+blink = true
+[security]
+# Secure keyboard entry: macOS gives your keys to Elabrava only, so
+# no other app can read them while Elabrava is active. On at launch;
+# Elabrava > Secure Keyboard Entry turns it on or off until you quit.
+secure_input = false
+# Turn it on by itself while the tab in front asks for a password
+# (sudo, ssh, gopass, read -s: the terminal does not echo but reads
+# line by line). A lock shows in the tab's title meanwhile.
+auto_secure_input = true
 
 [theme]
 # "system" follows the macOS appearance: "Costa Brava Night" when
