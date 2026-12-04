@@ -21,7 +21,7 @@
 # Elabrava draws the icons with Symbols Nerd Font Mono.
 family = "Maple Mono"
 # The size of the text, in points.
-size = 12.0
+size = 11.0
 # A style of the family for the regular and italic text, such as
 # "Medium" or "Light"; bold text takes the family's Bold. Empty, or
 # a style the family does not have, is its Regular. The app carries
