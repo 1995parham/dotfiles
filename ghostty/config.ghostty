@@ -161,5 +161,6 @@ command-palette-entry = title:"Snapp VPN: Status",description:"Tunnel state and 
 # No replacement:
 #   - the navi split on cmd+n (cmd+n stays "new window")
 #   - bidi: Ghostty draws right-to-left text in logical order, so Farsi reads
-#     backwards. WezTerm's bidi_enabled has no counterpart.
+#     backwards. WezTerm's bidi_enabled has no counterpart; Elabrava
+#     (elabrava/config.toml) is the terminal for Persian text.
 #   - custom hyperlink and quick-select patterns (`link` cannot be set yet)

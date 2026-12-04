@@ -1,6 +1,7 @@
 # naz: the terminal palette of naz.vim (1995parham/naz.vim), the Neovim/Vim
 # colorscheme, so vim inside the terminal and CLI tools share one true-color
-# palette. Kept in step with config.colors in wezterm/wezterm.lua.
+# palette. Kept in step with [theme.dark] in elabrava/config.toml and [colors]
+# in alacritty/alacritty.toml.
 #
 # naz.vim is a Tomorrow-Night/Monokai hybrid: #323232 base (its Normal bg),
 # pink #F92772 accent, deep-sky-blue functions, aqua types.

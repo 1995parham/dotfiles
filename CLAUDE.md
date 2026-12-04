@@ -17,7 +17,7 @@ dotfiles/
 ├── secrets/               # encrypted material (e.g. github-token-keys.enc)
 ├── companies/             # logos/assets used by prompts and configs
 ├── conf/                  # small configs without their own directory (htop, aria2, ...)
-├── <module>/              # one directory per tool: zsh, git, tmux, kitty, starship, ...
+├── <module>/              # one directory per tool: zsh, git, tmux, ghostty, starship, ...
 ├── .github/workflows/     # CI: install.yaml + sh-lint.yaml
 ├── .editorconfig          # 4-space indentation everywhere
 ├── .stylua.toml           # lua formatting rules (checked in CI)

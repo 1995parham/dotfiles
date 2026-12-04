@@ -19,10 +19,10 @@ option_as_alt = "OnlyLeft"
 history = 50000
 multiplier = 3
 
-# Same face as wezterm/wezterm.lua: Maple Mono NF Medium at 10.5, with bold
+# Same face as ghostty/config.ghostty: Maple Mono NF Medium at 10.5, with bold
 # and italics from the same family. Nerd Font glyphs are baked in, so prompt
 # and tmux icons render without a fallback. alacritty does no ligature shaping
-# and has no OpenType feature option, so wezterm's calt ligatures and the cv04
+# and has no OpenType feature option, so Ghostty's calt ligatures and the cv04
 # `l` are not available here.
 # emoji fall back to Noto Color Emoji through fontconfig (fontconfig/conf.d/
 # 57-add-emoji-support.conf) on Linux and Apple Color Emoji on macOS; alacritty
@@ -61,7 +61,7 @@ save_to_clipboard = true
 [mouse]
 hide_when_typing = true
 
-# naz (1995parham/naz.vim), the same palette as wezterm/wezterm.lua, so vim
+# naz (1995parham/naz.vim), the same palette as ghostty/themes/naz, so vim
 # blends into the terminal: #323232 base, pink #F92772 accent, deep-sky-blue
 # functions, aqua types
 [colors]

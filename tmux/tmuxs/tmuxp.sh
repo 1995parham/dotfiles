@@ -39,15 +39,9 @@ fi
 
 # Detect current terminal emulator
 detect_terminal() {
-    eval "$(tmux show-environment -s "KITTY_WINDOW_ID")"
-    if [[ -n "${KITTY_WINDOW_ID:+set}" ]]; then
-        echo "kitty"
-        return
-    fi
-
-    eval "$(tmux show-environment -s "WEZTERM_PANE")"
-    if [[ -n "${WEZTERM_PANE:+set}" ]]; then
-        echo "wezterm"
+    eval "$(tmux show-environment -s "ELABRAVA_SOCKET")"
+    if [[ -n "${ELABRAVA_SOCKET:+set}" ]]; then
+        echo "elabrava"
         return
     fi
 
@@ -89,14 +83,11 @@ if [[ "${OSTYPE}" == "darwin"* ]]; then
 
     echo "$current_terminal"
 
-    if [[ "$current_terminal" == "wezterm" ]] && command -v wezterm &>/dev/null; then
-        eval "$(tmux show-environment -s "WEZTERM_UNIX_SOCKET")"
+    elabrava_ctl=/Applications/Elabrava.app/Contents/MacOS/Elabrava
+    if [[ "$current_terminal" == "elabrava" ]] && [[ -x "$elabrava_ctl" ]]; then
         echo "$cmd"
-        wezterm cli spawn -- "$bash_path" -ilc "$cmd"
-    elif [[ "$current_terminal" == "kitty" ]] && command -v kitty &>/dev/null; then
-        eval "$(tmux show-environment -s "KITTY_LISTEN_ON")"
-        echo "$cmd"
-        kitty @ launch --type=tab -- "$bash_path" -ilc "$cmd"
+        # the tab runs the line with $SHELL -c, and opens behind the current tab
+        "$elabrava_ctl" ctl open "command=$(printf '%q -ilc %q' "$bash_path" "$cmd")" >/dev/null
     elif [[ "$current_terminal" == "ghostty" ]]; then
         echo "$cmd"
         ghostty_new_tab "$(printf '%q -ilc %q' "$bash_path" "$cmd")"

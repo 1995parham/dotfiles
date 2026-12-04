@@ -24,7 +24,7 @@ main_pacman() {
 
 # The cask is marked auto_updates: Ghostty updates itself on relaunch, so a
 # plain `brew upgrade` leaves the running app bundle alone. That is the reason
-# to prefer it over wezterm@nightly, whose bundle `brew upgrade --greedy`
+# to prefer it over a cask such as wezterm@nightly, whose bundle `brew upgrade --greedy`
 # replaces under the running process (which loses access to ~/Documents until
 # the terminal is restarted).
 main_brew() {

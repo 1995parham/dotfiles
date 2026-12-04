@@ -7,6 +7,10 @@ host=$(
         fzf --color=fg:#ffa500,hl:#a9a9a9,prompt:#adff2f,separator:#ffe983,info:#ffe2ec
 )
 
+# Elabrava opens a tab through its control socket; the tab runs the line with
+# $SHELL -c and closes when it ends. It opens behind the current tab.
+elabrava_ctl=/Applications/Elabrava.app/Contents/MacOS/Elabrava
+
 # Ghostty has no CLI for opening a tab; on macOS it is scripted with
 # AppleScript. Opens a tab in the front window, types the command into its
 # shell and titles the tab.
@@ -31,17 +35,13 @@ APPLESCRIPT
 if [[ "$OSTYPE" == "darwin"* ]]; then
     # tmux can be shared between terminal emulators, so ask it which one the
     # current client runs in instead of checking what is installed.
+    eval "$(tmux show-environment -s "ELABRAVA_SOCKET" 2>/dev/null || true)"
     eval "$(tmux show-environment -s "GHOSTTY_RESOURCES_DIR" 2>/dev/null || true)"
 
-    if [[ -n "${GHOSTTY_RESOURCES_DIR:+set}" ]]; then
+    if [[ -n "${ELABRAVA_SOCKET:+set}" ]] && [[ -x "${elabrava_ctl}" ]]; then
+        "${elabrava_ctl}" ctl open "command=ssh $(printf '%q' "$host")" >/dev/null
+    elif [[ -n "${GHOSTTY_RESOURCES_DIR:+set}" ]]; then
         ghostty_new_tab "ssh $host" "ssh @ $host"
-    elif [[ -n "$(command -v wezterm)" ]]; then
-        pane_id=$(wezterm cli spawn)
-        wezterm cli send-text --pane-id "${pane_id}" --no-paste "$(printf "%s\r" "ssh $host")"
-        wezterm cli activate-pane --pane-id "${pane_id}"
-        wezterm cli set-tab-title --pane-id "${pane_id}" "ssh @ $host"
-    elif [[ -n "$(command -v kitty)" ]]; then
-        kitty @ launch --type=tab kitten ssh "$host"
     fi
 else
     # . character has special meaning for tmux, it uses

@@ -1,4 +1,4 @@
-# Formatting rules for the repo's lua (currently wezterm/wezterm.lua).
+# Formatting rules for the repo's lua (neovim, hyprland, daftar).
 # stylua itself is installed by scripts/neovim.sh, and CI checks it in
 # .github/workflows/sh-lint.yaml.
 #
