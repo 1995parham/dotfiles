@@ -6,7 +6,7 @@
 # a change with a key that is not valid is not taken at all. Either
 # way the app says which keys are wrong.
 #
-# Written from `Elabrava --print-config` of 0.4.6, with our values.
+# Written from `Elabrava --print-config` of 0.4.7, with our values.
 # Elabrava reads one setting on one line: a list split over lines (as a
 # TOML formatter writes it) makes each of its lines unreadable, and then
 # the app refuses the whole change. scripts/elabrava.sh checks for this.
@@ -18,11 +18,27 @@
 # Font Mono, which the app also carries.
 # Maple Mono, the face of Ghostty and Alacritty. Elabrava carries it
 # since 0.4.4, so it needs no install; its plain build is enough, as
-# Elabrava draws the icons with Symbols Nerd Font Mono. Elabrava has no
-# style key, so it takes Regular where they take Medium.
+# Elabrava draws the icons with Symbols Nerd Font Mono.
 family = "Maple Mono"
 # The size of the text, in points.
 size = 12.0
+# A style of the family for the regular and italic text, such as
+# "Medium" or "Light"; bold text takes the family's Bold. Empty, or
+# a style the family does not have, is its Regular. The app carries
+# Maple Mono's Medium.
+# Medium, as Ghostty's font-style.
+style = "Medium"
+# The height of a line, as a factor of the font's own: 1.1 puts a
+# tenth more space between the lines. From 1.0 to 2.0.
+# A tenth more, as Ghostty's adjust-cell-height = 10%.
+line_height = 1.1
+# OpenType features of the family: "calt" turns one on, "-calt"
+# off, and "cv04=2" picks a value. The ligatures ("calt", "liga")
+# are off unless the list names them. Empty draws each letter on
+# its own, with none.
+# Ghostty's font-feature: calt for the ligatures, cv04 for an `l`
+# with a foot, so it differs from `1` and `I`.
+features = ["calt", "cv04"]
 
 [window]
 # The space between the window's edge and the text, in points.
