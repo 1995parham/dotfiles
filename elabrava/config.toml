@@ -6,7 +6,7 @@
 # a change with a key that is not valid is not taken at all. Either
 # way the app says which keys are wrong.
 #
-# Written from `Elabrava --print-config` of 0.5.1, with our values.
+# Written from `Elabrava --print-config` of 0.5.2, with our values.
 # Elabrava reads one setting on one line: a list split over lines (as a
 # TOML formatter writes it) makes each of its lines unreadable, and then
 # the app refuses the whole change. scripts/elabrava.sh checks for this.
@@ -194,11 +194,16 @@ restore = true
 # Each tab is a tmux client of one session of tmux's default server,
 # and tmux is as in any terminal: its prefix, status bar, copy mode
 # and popups. At launch a tab opens for each session, in place of
-# [session] restore, and ⌘T asks for the name of a session to open
-# or make. Closing a tab detaches its client; the session goes on.
-# On: a tab per session, with Ctrl+Space and the status bar as before.
+# [session] restore. ⌘T lists the running sessions, tmuxp's layouts
+# and the hosts of ~/.ssh/config: type to find one, or a new name to
+# make that session. A layout is loaded when its session does not
+# run; a host gets ssh, and tmux there. Closing a tab detaches its
+# client; the session goes on.
+# On: a tab per session, with Ctrl+Space and the status bar as before;
+# ⌘T opens tmux/tmuxp's layouts and the hosts of ~/.ssh/*.cfg.
 tabs = true
-# The session to make at launch when tmux has none.
+# The session to make at launch when tmux has none, and the one an
+# ssh tab attaches to on its host (or makes there).
 session = "Main"
 
 [images]
