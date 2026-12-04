@@ -189,6 +189,20 @@ function def() {
 	fi
 }
 
+# chafa does not know Elabrava, and in a tmux pane it sees only tmux, so it
+# falls back to text blocks. Elabrava draws kitty graphics; through tmux they
+# go in its passthrough, as Unicode placeholder cells that stay right when tmux
+# redraws (allow-passthrough on in tmux.conf). An option given after these wins.
+if [[ -n "${ELABRAVA_SOCKET:-}" ]]; then
+	function chafa() {
+		if [[ -n "${TMUX:-}" ]]; then
+			command chafa --format=kitty --passthrough=tmux "$@"
+		else
+			command chafa --format=kitty "$@"
+		fi
+	}
+fi
+
 # set personal aliases
 # for a full list of active aliases, run `alias`.
 
