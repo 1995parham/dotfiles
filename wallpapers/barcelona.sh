@@ -245,12 +245,19 @@ search() {
 }
 
 # preview <row>: draw the picture in the terminal, from its 330 px rendition.
+# chafa does not know Elabrava, and in a tmux pane it sees only tmux, so it
+# would draw text blocks: in Elabrava it sends kitty graphics, through tmux's
+# passthrough in a pane (as zsh/zshrc.shared's chafa function does).
 preview() {
-    local url
+    local url args=(--size 64x18)
     [ "$ask" = true ] && command -v chafa >/dev/null 2>&1 || return 0
+    if [ -n "${ELABRAVA_SOCKET:-}" ] || [ "${TERM_PROGRAM:-}" = Elabrava ]; then
+        args+=(--format=kitty)
+        [ -z "${TMUX:-}" ] || args+=(--passthrough=tmux)
+    fi
     IFS=$'\t' read -r _ _ _ url _ <<<"$1"
     curl -sS -m 30 -A "$ua" "${url/\/${width}px-//330px-}" 2>/dev/null |
-        chafa --size 64x18 - 2>/dev/null || true
+        chafa "${args[@]}" - 2>/dev/null || true
 }
 
 # fetch_more <place>: offer up to $count new pictures of a place.
