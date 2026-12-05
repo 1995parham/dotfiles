@@ -182,6 +182,10 @@ hotkey = "ctrl+`"
 height = 0.4
 # Hide the panel when you click another window or app.
 hide_on_blur = true
+# A tmux session (of tmux's default server) for the panel's terminal
+# to attach to, or make when it does not run; empty for a plain
+# shell. With tmux the panel's work goes on after Elabrava quits.
+tmux_session = ""
 
 [session]
 # Save the windows and their tabs when Elabrava quits, and open them
@@ -209,6 +213,13 @@ session = "Main"
 # session at launch when no session runs; empty makes a plain one.
 # main is this host's layout (tmuxp/main.yaml, linked by install.sh).
 layout = "main"
+# A session made while Elabrava runs (by a script, or in another
+# terminal) that no client shows gets a tab behind the one in front.
+follow = true
+# A notification that names a tmux window when its bell rings, or
+# with tmux's monitor-activity or monitor-silence on, when it has
+# output or goes silent, while its session's tab is not in front.
+notify = true
 
 [images]
 # Show the images a program sends with the kitty graphics protocol,
