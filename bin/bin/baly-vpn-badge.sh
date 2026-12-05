@@ -13,8 +13,8 @@
 # Two VPNs route Baly's 10.40.0.0/16: the Baly OpenVPN (vpn-baly, a 10.40/16
 # route) and the Snapp Cisco VPN (snapp-vpn, a 10.40/15 route). The Snapp VPN
 # keeps its route even when Snapp stops carrying Baly traffic, so a route is
-# not access: the badge asks the routing table which route takes GitLab's
-# address, and then probes GitLab itself. A red badge means: start vpn-baly.
+# not access: the badge looks for a utun route that covers GitLab's address,
+# and then probes GitLab itself. A red badge means: start vpn-baly.
 #
 # "IQ", not the flag emoji: see tunnel-badge.sh for why a two-codepoint flag
 # makes the bottom status line wrap.
@@ -23,12 +23,24 @@ set -u
 probe_host=${BALY_VPN_PROBE:-10.40.5.169}
 probe_port=${BALY_VPN_PROBE_PORT:-443}
 
-read -r iface mask < <(route -n get "$probe_host" 2>/dev/null |
-    awk '$1 == "interface:" {i = $2} $1 == "mask:" {m = $2} END {print i, m}')
-[[ "$iface" == utun* ]] || exit 0
-# A full-tunnel VPN (wg-quick with 0/1 and 128/1) also sends the probe to a
-# utun. Only a route of /8 or narrower is a route to Baly.
-[[ "$mask" == 255.* ]] || exit 0
+# A route counts only if it is /8 or narrower: a full-tunnel VPN (wg-quick
+# with 0/1 and 128/1) also sends the probe to a utun. route(8) cannot tell the
+# two apart, because after the first packet it answers with a cloned host
+# route that has no mask. netstat prints a prefix without its trailing zero
+# octets ("10.40/15"), and leaves out the length when it is 8 per octet.
+netstat -rnf inet 2>/dev/null | awk -v ip="$probe_host" '
+    function addr(s, o, n, i, v) {
+        n = split(s, o, ".")
+        for (i = 1; i <= 4; i++) v = v * 256 + (i <= n ? o[i] : 0)
+        return v
+    }
+    BEGIN { p = addr(ip) }
+    $1 ~ /^[0-9]/ && $3 !~ /H/ && $4 ~ /^utun/ {
+        len = split($1, d, "/") == 2 ? d[2] : 8 * split(d[1], o, ".")
+        size = 2 ^ (32 - len)
+        if (len >= 8 && int(p / size) == int(addr(d[1]) / size)) found = 1
+    }
+    END { exit !found }' || exit 0
 
 pill() {
     printf '#[fg=%s]\xee\x82\xb6#[fg=colour235 bg=%s bold] 🚕 IQ #[fg=%s bg=default nobold]\xee\x82\xb4 \n' "$1" "$1" "$1"
