@@ -188,6 +188,10 @@ hide_on_blur = true
 # Window › Scratch Pad (⌥⌘S) shows the panel also with enabled =
 # false, and this session gets no tab of its own.
 tmux_session = "scratch"
+# A scratch session for each project: the tab in front's tmux session
+# "hatchup" gives "scratch-hatchup", a tab without tmux its folder's
+# name, and a tab with neither plain "scratch".
+per_project = true
 
 [session]
 # Save the windows and their tabs when Elabrava quits, and open them
