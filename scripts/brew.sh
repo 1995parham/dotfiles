@@ -77,7 +77,6 @@ main_brew() {
     local trusted_taps=(
         1995parham/tap
         hashicorp/tap
-        mike-engel/jwt-cli
         nats-io/nats-tools
         parham-alvani/tap
         redpanda-data/tap

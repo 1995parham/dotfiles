@@ -255,7 +255,7 @@ main_brew() {
         bat-extras
         wakatime-cli
         jcal
-        mike-engel/jwt-cli/jwt-cli
+        jwt-cli
         xdg-ninja
         watch
     )
