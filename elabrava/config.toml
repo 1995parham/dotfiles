@@ -185,7 +185,9 @@ hide_on_blur = true
 # A tmux session (of tmux's default server) for the panel's terminal
 # to attach to, or make when it does not run; empty for a plain
 # shell. With tmux the panel's work goes on after Elabrava quits.
-tmux_session = ""
+# Window › Scratch Pad (⌥⌘S) shows the panel also with enabled =
+# false, and this session gets no tab of its own.
+tmux_session = "scratch"
 
 [session]
 # Save the windows and their tabs when Elabrava quits, and open them
