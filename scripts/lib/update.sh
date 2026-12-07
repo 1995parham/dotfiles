@@ -35,5 +35,7 @@ main_pkg() {
 }
 
 main() {
-    git subtree pull --prefix scripts/lib https://github.com/1995parham/dotfiles.lib.git main --squash
+    # -S signs the squash commit too: git subtree makes it with commit-tree, which does not read
+    # commit.gpgSign, and a branch rule that requires signed commits refuses the push without it.
+    git subtree pull -S --prefix scripts/lib https://github.com/1995parham/dotfiles.lib.git main --squash
 }
