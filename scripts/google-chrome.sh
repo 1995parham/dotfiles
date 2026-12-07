@@ -23,7 +23,11 @@ main_brew() {
     require_brew_cask google-chrome@beta
     require_brew defaultbrowser
 
-    if [[ "$(command -v gopass-jsonapi)" ]]; then
+    # gopass-jsonapi configure would replace the manifest of the puente host,
+    # which the gopass script writes for every browser with a profile.
+    if [[ "$(command -v puente-setup)" ]]; then
+        msg 'the puente host is registered by ./start.sh gopass' 'notice'
+    elif [[ "$(command -v gopass-jsonapi)" ]]; then
         msg 'install gopass-jsonapi native host for google chrome'
         gopass-jsonapi configure --browser chrome
 

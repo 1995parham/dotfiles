@@ -20,6 +20,17 @@ main_apt() {
 
 main_brew() {
     require_brew gopass gopass-jsonapi
+
+    # puente (elpasaporte/puente) is the browser extension; its host starts
+    # gpg-agent and works around the open-files limit of macOS before it runs
+    # gopass-jsonapi. The formula is head-only.
+    require_brew_head elpasaporte/tap/puente-host
+
+    # also allow the unpacked build that Chrome loads from the extension's clone;
+    # Chrome derives its ID from the folder, so a build loaded from elsewhere
+    # needs its own --extension-id here.
+    msg 'register the puente host with every browser that has a profile'
+    puente-setup --extension-id nmlipgjeejicjaapphmmonmlfkecmnoi install
 }
 
 main_pacman() {
