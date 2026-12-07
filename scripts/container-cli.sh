@@ -19,8 +19,29 @@ main_brew() {
     msg 'install Docker CLI and plugins (engine-agnostic)'
     require_brew docker docker-compose docker-buildx docker-credential-helper docker-completion
 
+    container_cli_plugins_dir || return 1
+
     msg 'install container introspection and quality tools'
     require_brew lazydocker hadolint dive crane
+}
+
+# container_cli_plugins_dir lets the docker CLI find the compose and buildx plugins of homebrew.
+# docker desktop shipped its own plugins, the homebrew CLI does not look in the homebrew prefix by itself.
+container_cli_plugins_dir() {
+    local plugins_dir
+    plugins_dir="$(brew --prefix)/lib/docker/cli-plugins"
+    local config="${DOCKER_CONFIG:-$HOME/.docker}/config.json"
+
+    mkdir -p "$(dirname "$config")"
+    [ -s "$config" ] || echo '{}' >"$config"
+
+    local merged
+    if ! merged=$(jq --arg dir "$plugins_dir" \
+        '.cliPluginsExtraDirs = ((.cliPluginsExtraDirs // []) + [$dir] | unique)' "$config"); then
+        msg "failed to update $config" 'error'
+        return 1
+    fi
+    echo "$merged" >"$config"
 }
 
 main_pacman() {

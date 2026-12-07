@@ -17,7 +17,7 @@ root=${root:?"root must be set"}
 
 # Engines available per platform. The framework prompts per item.
 if [[ "${OSTYPE}" == "darwin"* ]]; then
-    export additionals=("docker" "podman" "colima")
+    export additionals=("kiri" "docker" "podman" "colima")
 else
     export additionals=("docker" "podman")
 fi
