@@ -45,7 +45,35 @@ gopass-upstall() {
     msg "$(gopass version)"
 }
 
+# puente, the browser extension, is not in a store yet: clone it and build the
+# folder that the browser loads with "Load unpacked". Its manifest has a key,
+# so the extension ID is the same wherever the folder is.
+puente() {
+    local dir="${HOME}/.local/share/puente"
+    local url="https://github.com/elpasaporte/puente"
+    if [[ "${PROFILE:-${USER}}" == "parham" ]]; then
+        # the clone that keys declares in scripts/repositories/github.sh
+        dir="${HOME}/Documents/Git/parham/elpasaporte/puente"
+        url="git@github.com:elpasaporte/puente.git"
+    fi
+
+    if [[ -d "${dir}/.git" ]]; then
+        msg "update puente in ${dir}"
+        git -C "${dir}" pull --ff-only || msg "puente has local changes; it was not updated" "notice"
+    else
+        msg "clone puente into ${dir}"
+        mkdir -p "$(dirname "${dir}")"
+        git clone "${url}" "${dir}" || return 1
+    fi
+
+    # -o format: develop only copies files, and the formatter needs node.
+    make -C "${dir}" -o format develop >/dev/null || return 1
+    msg "load ${dir}/chrome with \"Load unpacked\" in chrome://extensions (developer mode)"
+}
+
 main() {
+    puente || msg "puente was not built" "error"
+
     # parham always gets the store; everyone else is asked first.
     if [[ "${PROFILE:-${USER}}" != "parham" ]] &&
         ! yes_or_no "gopass" "clone the password repository?"; then
