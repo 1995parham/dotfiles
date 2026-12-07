@@ -112,7 +112,8 @@ function require_brew() {
 
     for pkg in "$@"; do
         running "require" " brew ${pkg}"
-        if ! brew list --versions "${pkg}" &>/dev/null; then
+        # brew list knows an installed package by its short name, also when it came from a tap.
+        if ! brew list --versions "${pkg##*/}" &>/dev/null; then
             to_install_pkg+=("${pkg}")
         fi
     done
@@ -141,7 +142,8 @@ function require_brew_head() {
 function require_brew_cask() {
     for pkg in "$@"; do
         running "require" " brew cask ${pkg}"
-        if ! brew list --cask --versions "${pkg}" &>/dev/null; then
+        # brew list knows an installed cask by its short name, also when it came from a tap.
+        if ! brew list --cask --versions "${pkg##*/}" &>/dev/null; then
             action "require" " brew install --cask ${pkg}"
             brew install --cask "${pkg}"
         fi
