@@ -37,7 +37,10 @@ Two entry points exist and they do different things:
 Prefer fixing library bugs upstream; local edits there have to survive the next subtree merge.
 
 To change the library: commit and push in a clone of the upstream repository, then bring it here
-with `git subtree pull --prefix scripts/lib git@github.com:1995parham/dotfiles.lib main --squash`.
+with `git subtree pull -S --prefix scripts/lib git@github.com:1995parham/dotfiles.lib main --squash`.
+Keep the `-S`: `main` requires signed commits, and without it the squash commit has no signature
+(`git subtree` makes it with `commit-tree`, which ignores `commit.gpgSign`), so GitHub refuses the push.
+A squash commit made without `-S` can be signed again with `git commit-tree -S` on the same tree and parents.
 Push that merge with a plain `git push`. Do **not** run `git pull --rebase` while the subtree merge
 is unpushed: a rebase replays the squashed commit without its prefix and stops with a conflict
 (`git rebase --abort` gets out of it). If the remote has new commits, `git pull --no-rebase` first.
