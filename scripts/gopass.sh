@@ -19,12 +19,16 @@ main_apt() {
 }
 
 main_brew() {
-    require_brew gopass gopass-jsonapi
+    require_brew gopass
 
     # puente (elpasaporte/puente) is the browser extension; its host starts
     # gpg-agent and works around the open-files limit of macOS before it runs
-    # gopass-jsonapi.
+    # pilar (elpasaporte/pilar), gopass-jsonapi with what puente needs, such
+    # as the folder icons of the store. The formula builds pilar, so the
+    # gopass-jsonapi formula is not needed on a Mac.
     require_brew elpasaporte/tap/puente-host
+    # require_brew only installs; a newer host brings a newer pilar.
+    brew upgrade --formula elpasaporte/tap/puente-host
 
     # also allow the unpacked build that Chrome loads from the extension's clone;
     # Chrome derives its ID from the folder, so a build loaded from elsewhere
