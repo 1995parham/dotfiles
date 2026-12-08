@@ -76,10 +76,10 @@ main_brew() {
     msg "trust the non-official brew taps used by these dotfiles"
     local trusted_taps=(
         1995parham/tap
+        elcuaderno/tap
         elpasaporte/tap
         hashicorp/tap
         nats-io/nats-tools
-        parham-alvani/tap
         redpanda-data/tap
         tilt-dev/tap
     )

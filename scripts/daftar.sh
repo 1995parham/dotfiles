@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 usage() {
-    echo "your vault, natively: https://github.com/parham-alvani/notes-linux"
+    echo "your vault, natively: https://elcuaderno.github.io"
 
     # shellcheck disable=1004,2016
     echo '
@@ -36,10 +36,25 @@ main_pacman() {
 }
 
 main_brew() {
-    if [[ "$(uname)" == "Darwin" ]]; then
-        require_brew_cask parham-alvani/tap/daftar
+    # the tap was parham-alvani/tap until the apps moved to the elcuaderno org
+    # (2026-12-08): what came from it is installed again from the new name.
+    if brew tap | grep -qx parham-alvani/tap; then
+        action "daftar" " move from parham-alvani/tap to elcuaderno/tap"
+        brew tap elcuaderno/tap
+        brew trust --tap elcuaderno/tap
+        brew untap --force parham-alvani/tap
+        if brew list --versions daftar-cli &>/dev/null; then
+            brew reinstall elcuaderno/tap/daftar-cli
+        fi
+        if brew list --cask --versions daftar &>/dev/null; then
+            brew reinstall --cask elcuaderno/tap/daftar
+        fi
     fi
-    require_brew parham-alvani/tap/daftar-cli
+
+    if [[ "$(uname)" == "Darwin" ]]; then
+        require_brew_cask elcuaderno/tap/daftar
+    fi
+    require_brew elcuaderno/tap/daftar-cli
 }
 
 # search by meaning (`daftar-cli search --meaning`, `related`) needs a model run here: 531 MB,
