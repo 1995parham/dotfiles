@@ -78,6 +78,16 @@ puente() {
 main() {
     puente || msg "puente was not built" "error"
 
+    # Most sites require user verification for a passkey. gopass reports it
+    # only with this option, so without it pilar refuses the ceremony and the
+    # browser saves the passkey in its own store instead. A pinentry
+    # confirmation then counts as verified, which is safe while the GPG key
+    # has a passphrase. gopass reads it only from the user's config, never
+    # from the store's.
+    msg "let gopass verify the user of a passkey"
+    gopass config passkey.user-verification true >/dev/null ||
+        msg "passkey.user-verification was not set" "error"
+
     # parham always gets the store; everyone else is asked first.
     if [[ "${PROFILE:-${USER}}" != "parham" ]] &&
         ! yes_or_no "gopass" "clone the password repository?"; then
