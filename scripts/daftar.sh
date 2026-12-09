@@ -36,12 +36,18 @@ main_pacman() {
 }
 
 main_brew() {
+    # HOMEBREW_REQUIRE_TAP_TRUST=1 (set in our shell env) refuses a tap that is not trusted.
+    # brew.sh trusts it too; this covers a machine where brew.sh did not run since the move.
+    if ! brew trust --tap elcuaderno/tap >/dev/null 2>&1; then
+        msg "failed to trust tap elcuaderno/tap" 'error'
+        return 1
+    fi
+
     # the tap was parham-alvani/tap until the apps moved to the elcuaderno org
     # (2026-12-08): what came from it is installed again from the new name.
     if brew tap | grep -qx parham-alvani/tap; then
         action "daftar" " move from parham-alvani/tap to elcuaderno/tap"
         brew tap elcuaderno/tap
-        brew trust --tap elcuaderno/tap
         brew untap --force parham-alvani/tap
         if brew list --versions daftar-cli &>/dev/null; then
             brew reinstall elcuaderno/tap/daftar-cli
