@@ -19,8 +19,7 @@
     ],
     "modules-right": [
         "network#speedify",
-        "network#xvpn",
-        "network#easynet"
+        "network#xvpn"
     ],
     "idle_inhibitor": {
         "format": "{icon}",
@@ -55,11 +54,6 @@
     },
     "network#xvpn": {
         "interface": "xvpn-*",
-        "format": "{ifname}: {ipaddr}",
-        "format-disconnected": ""
-    },
-    "network#easynet": {
-        "interface": "nobitex",
         "format": "{ifname}: {ipaddr}",
         "format-disconnected": ""
     },

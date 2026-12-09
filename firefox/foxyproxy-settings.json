@@ -29,12 +29,6 @@
       "include": [
         {
           "type": "wildcard",
-          "title": "Nobitex",
-          "pattern": "*ntx.ir",
-          "active": true
-        },
-        {
-          "type": "wildcard",
           "title": "Bitbarg",
           "pattern": "*bitbarg.dev",
           "active": true
@@ -49,24 +43,6 @@
           "type": "wildcard",
           "title": "Snapp",
           "pattern": "*snapp.cab",
-          "active": true
-        },
-        {
-          "type": "wildcard",
-          "title": "Nobitex",
-          "pattern": "*nxbo.ir",
-          "active": true
-        },
-        {
-          "type": "wildcard",
-          "title": "Nobitex",
-          "pattern": "*novyan.ir",
-          "active": true
-        },
-        {
-          "type": "wildcard",
-          "title": "Nobitex",
-          "pattern": "*nobitex.net",
           "active": true
         }
       ],

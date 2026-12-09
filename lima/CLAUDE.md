@@ -68,7 +68,7 @@ The provision script in `arch.yaml` runs as root on each boot, so every step in 
 ## Notes for changes
 
 - `dotfiles.sh` clones the committed state of the host repository. Lima mounts the host home directory read-only at the same path, so the clone comes from `/Users/<user>/dotfiles` and the origin changes to the HTTPS URL of GitHub. Commit your changes first, or set `DOTFILES_REF` to a ref that holds them.
-- The user in the VM is `<host user>.guest` (for example `nobitex.guest`), so no `main_<user>` function runs. Set `PROFILE` in the VM to use a profile.
+- The user in the VM is `<host user>.guest` (for example `parham.guest`), so no `main_<user>` function runs. Set `PROFILE` in the VM to use a profile.
 - The login shell in the VM stays bash. Change it with `sudo chsh -s /usr/bin/zsh "$USER"`.
 - The scripts here are plain bash, not `start.sh` modules. CI checks them with shellcheck (`-x`) and shfmt (4-space indent), the same as `scripts/`.
 - Lima logs are in `~/.lima/<vm>/`: `serial.log` for the guest console, `ha.stderr.log` for the host agent.
