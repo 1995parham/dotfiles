@@ -226,6 +226,10 @@ follow = true
 # with tmux's monitor-activity or monitor-silence on, when it has
 # output or goes silent, while its session's tab is not in front.
 notify = true
+# tmux's server runs under Elabrava's launch agent (Login Items), not
+# under the tab that started it, so the programs in tmux keep
+# Elabrava's access to Documents after Elabrava quits or is upgraded.
+launch_agent = true
 
 [images]
 # Show the images a program sends with the kitty graphics protocol,
