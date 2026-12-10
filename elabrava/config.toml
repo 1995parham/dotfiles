@@ -132,6 +132,10 @@ option_as_alt = "left"
 # text. Only http, https and mailto open; a file on this Mac shows in
 # the Finder. false turns off the underline and the click.
 enabled = true
+# Text that names an issue without its URL is a link too: Hatchup's
+# "infrastructure #49" (rahacloud/hatchup-infrastructure), and any
+# GitHub "owner/repo#49". The list stays on one line.
+rules = ['(?i)\binfrastructure #(\d+) https://github.com/rahacloud/hatchup-infrastructure/issues/$1', '\b([\w.-]+/[\w.-]+)#(\d+)\b https://github.com/$1/issues/$2']
 
 [mouse]
 # Hide the pointer while you type in a terminal; it shows again when
