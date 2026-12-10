@@ -38,10 +38,6 @@
   version = HTTP/2
   # sslVersion = tlsv1.3
   maxRequests = 15
-
-[url "git@github.com:"]
-	insteadOf = https://github.com/
-
 [diff "exif"]
 	textconv = exiftool
 
@@ -69,3 +65,5 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
+[url "git@github.com:"]
+	insteadof = https://github.com/
