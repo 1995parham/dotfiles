@@ -8,7 +8,7 @@
 # ten minutes after a dozen full-size originals, and asks for its standard
 # sizes (https://w.wiki/GHai) instead.
 # lock.jpg is the lock screen, the rest rotate as wallpaper (dotfiles
-# hyprland/noctalia/wallpaper.toml on Linux, scripts/wallpaper.sh on macOS).
+# hyprland/noctalia/wallpaper.toml on Linux, the Wallpaper settings on macOS).
 #
 # It is safe to run again: pictures that are already there are skipped. On a
 # terminal it then offers to download more: it asks for a place, searches
