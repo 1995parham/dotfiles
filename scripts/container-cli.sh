@@ -17,7 +17,7 @@ root=${root:?"root must be set"}
 
 main_brew() {
     msg 'install Docker CLI and plugins (engine-agnostic)'
-    require_brew docker docker-compose docker-buildx docker-credential-helper docker-completion
+    require_brew docker docker-compose docker-buildx docker-credential-helper
 
     container_cli_plugins_dir || return 1
 
