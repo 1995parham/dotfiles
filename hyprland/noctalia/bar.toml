@@ -117,7 +117,7 @@ widget_spacing = 8
 
     [[bar.bottom.capsule_group]]
     id = "vpn"
-    members = [ "ip_speedify", "ip_xvpn", "ip_nobitex" ]
+    members = [ "ip_speedify", "ip_xvpn" ]
     fill = "#111111"
     foreground = "#ffa500"
     opacity = 0.9
@@ -330,7 +330,7 @@ interval = 1
 interval_units = "3600"
 ok_glyph = "cake"
 
-# network#alvani, #home, #speedify, #xvpn and #easynet: hidden while the
+# network#alvani, #home, #speedify and #xvpn: hidden while the
 # interface is down
 [widget.ip_alvani]
 type = "tordex/stdout:bar"
@@ -359,14 +359,6 @@ hide_on_error = true
 [widget.ip_xvpn]
 type = "tordex/stdout:bar"
 cmd = "~/.config/noctalia/scripts/ifaddr.sh -n 'xvpn-*'"
-interval = 10
-interval_units = "1"
-ok_glyph = "world"
-hide_on_error = true
-
-[widget.ip_nobitex]
-type = "tordex/stdout:bar"
-cmd = "~/.config/noctalia/scripts/ifaddr.sh -n nobitex"
 interval = 10
 interval_units = "1"
 ok_glyph = "world"

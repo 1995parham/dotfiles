@@ -132,6 +132,10 @@ option_as_alt = "left"
 # text. Only http, https and mailto open; a file on this Mac shows in
 # the Finder. false turns off the underline and the click.
 enabled = true
+# Text that names an issue without its URL is a link too: Hatchup's
+# "infrastructure #49" (rahacloud/hatchup-infrastructure), and any
+# GitHub "owner/repo#49". The list stays on one line.
+rules = ['(?i)\binfrastructure #(\d+) https://github.com/rahacloud/hatchup-infrastructure/issues/$1', '\b([\w.-]+/[\w.-]+)#(\d+)\b https://github.com/$1/issues/$2']
 
 [mouse]
 # Hide the pointer while you type in a terminal; it shows again when
@@ -226,6 +230,10 @@ follow = true
 # with tmux's monitor-activity or monitor-silence on, when it has
 # output or goes silent, while its session's tab is not in front.
 notify = true
+# tmux's server runs under Elabrava's launch agent (Login Items), not
+# under the tab that started it, so the programs in tmux keep
+# Elabrava's access to Documents after Elabrava quits or is upgraded.
+launch_agent = true
 
 [images]
 # Show the images a program sends with the kitty graphics protocol,
@@ -254,6 +262,20 @@ secure_input = false
 # (sudo, ssh, gopass, read -s: the terminal does not echo but reads
 # line by line). A lock shows in the tab's title meanwhile.
 auto_secure_input = true
+
+[tab_colors]
+# A colour for each tmux session's tab, from the naz palette, so it
+# follows light and dark: Main orange, the companies each their own.
+# A session on a host is not one of this Mac's, so the title rules
+# colour it by the name in its title. Each rule is "kind:pattern
+# colour" (host, session, folder or title); the first that matches
+# colours the tab. The list stays on one line.
+rules = ["session:Main bright-yellow", "session:Hatchup IO yellow", "session:Avee Health green", "session:Raha Cloud blue", "session:Learning magenta", "title:*Hatchup IO* yellow", "title:*Avee Health* green", "title:*Raha Cloud* blue", "title:*Learning* magenta"]
+# The colour as a strip under the tab bar and as a square before the
+# title (the tab's icon takes the square while the tab bar shows).
+style = "both"
+# A program may colour its own tab with OSC 6 when no rule does.
+from_programs = true
 
 [theme]
 # "system" follows the macOS appearance: "Costa Brava Night" when

@@ -29,6 +29,9 @@ jobs:
 
     basic-osx:
         runs-on: macos-latest
+        # macOS arm64 runners often find no capacity and give up after 15 minutes;
+        # that must not fail the whole run.
+        continue-on-error: true
         steps:
             - uses: actions/checkout@v7
             - name: start.sh brew

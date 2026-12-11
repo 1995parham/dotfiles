@@ -16,8 +16,6 @@ LAPTOP = {
     scale = "auto",
 }
 
--- at the nobitex desks the external monitor replaces the laptop panel
-local DESKS = { "PA248QV", "PA248CRV" }
 -- the AUT 201 class projector gets the focus workspace
 local PROJECTOR = "PT-LB385"
 
@@ -30,16 +28,7 @@ local function find_monitor(model)
 end
 
 function apply_monitor_profiles()
-    local docked = false
-    for _, model in ipairs(DESKS) do
-        docked = docked or find_monitor(model) ~= nil
-    end
-
-    local laptop = { disabled = docked }
-    for key, value in pairs(LAPTOP) do
-        laptop[key] = value
-    end
-    hl.monitor(laptop)
+    hl.monitor(LAPTOP)
 
     local projector = find_monitor(PROJECTOR)
     if projector then
