@@ -30,8 +30,15 @@ set -u
 # whole command line of every process, so an unanchored pattern also matched any
 # shell command that merely CONTAINED the text (an ssh that starts sing-box on
 # another host, an agent's command) and the badge came and went with it.
+#
+# Since 2026-12-12 the tunnel is the always-on launchd daemon
+# com.1995parham.sing-box-home (sb-profile.sh in the keys repo), which runs a
+# copy of tun.json as sing-box-home/config.json. A loaded daemon counts even
+# while launchd restarts sing-box, so the badge then shows red lights rather
+# than nothing.
 name=""
-if pgrep -f "^([^ ]*/)?sing-box run -c .*tun\.json" >/dev/null 2>&1; then
+if launchctl print system/com.1995parham.sing-box-home >/dev/null 2>&1 ||
+    pgrep -f "^([^ ]*/)?sing-box run -c .*(tun|sing-box-home/config)\.json" >/dev/null 2>&1; then
     name="sing-box"
 else
     for f in /var/run/wireguard/*.name; do
