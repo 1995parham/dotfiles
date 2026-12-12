@@ -3,12 +3,21 @@
 # LIVE reachability checks, so the badge reflects a tunnel that works rather
 # than one that merely left a marker file behind.
 #
-#   sing-box 🏠 🟢  IR 🟢  🌍 🟢
-#     name  the tunnel actually carrying the house right now
-#     🏠    the home LAN answers through the tunnel
-#     IR    an Iranian site answers (through the tunnel)
-#     🌍    a foreign site answers   (local uplink / Speedify)
-#   🟢 = answered within the timeout, 🔴 = did not.
+#   ( 🏠 sing-box | ● home  ● IR  ● world )
+#     left half   the tunnel carrying the house right now, in a pill whose
+#                 colour sums up the three checks: green when all answer,
+#                 yellow when only some do, red when the house does not answer
+#     home        the home LAN answers through the tunnel
+#     IR          an Iranian site answers (through the tunnel)
+#     world       a foreign site answers   (local uplink)
+#   ● green = answered within the timeout, ● red = did not.
+#
+# The pill is the shape status-bar.conf gives the session, the hostname and the
+# current window: the Nerd Font half circles U+E0B6 and U+E0B4, a bold label on
+# a palette colour, then a grey (colour238) half for the details, as the
+# current window has. The colours are the palette's (status-bar.conf): green
+# #d2fc9e, yellow #ffd27f, red #ff5c7a. tmux reads the #[...] styles in the
+# output of #(...).
 #
 # Replaces the older wg-badge.sh, which detected wg-quick only and so printed
 # NOTHING once the house moved to sing-box -- a silent blank where the whole
@@ -65,15 +74,28 @@ probe https://1.1.1.1/ &
 p_world=$!
 
 # wait in the main shell: inside $(...) the jobs would not be our children
-if wait "$p_home"; then home="🟢"; else home="🔴"; fi
-if wait "$p_iran"; then iran="🟢"; else iran="🔴"; fi
-if wait "$p_world"; then world="🟢"; else world="🔴"; fi
+green='#d2fc9e' yellow='#ffd27f' red='#ff5c7a'
+ok=0
+if wait "$p_home"; then home=$green ok=$((ok + 1)); else home=$red; fi
+if wait "$p_iran"; then iran=$green ok=$((ok + 1)); else iran=$red; fi
+if wait "$p_world"; then world=$green ok=$((ok + 1)); else world=$red; fi
+
+# The pill's colour: the house is the point of the tunnel, so it alone makes
+# the pill red.
+if [[ $home == "$red" ]]; then
+    state=$red
+elif ((ok == 3)); then
+    state=$green
+else
+    state=$yellow
+fi
 
 # "IR", not the flag emoji. A flag is two regional-indicator codepoints, which
 # tmux counts as one two-cell character; a terminal that does not join the pair
 # draws two separate symbols, in up to four cells. This badge is right-aligned
 # on the bottom line of the screen, so two extra cells run past the last column
 # of the last row, the terminal wraps, and the whole screen scrolls up a line
-# on every status redraw. The other symbols are single codepoints that every
-# terminal draws two cells wide.
-printf '%s 🏠 %s  IR %s  🌍 %s \n' "$name" "$home" "$iran" "$world"
+# on every status redraw. The house is one codepoint that every terminal draws
+# two cells wide, and the dot (U+25CF) is one cell, as in @agents-status.
+printf '#[fg=%s bg=default]\xee\x82\xb6#[fg=colour235 bg=%s bold] 🏠 %s #[fg=colour250 bg=colour238 nobold] #[fg=%s]● #[fg=colour250]home  #[fg=%s]● #[fg=colour250]IR  #[fg=%s]● #[fg=colour250]world #[fg=colour238 bg=default]\xee\x82\xb4 \n' \
+    "$state" "$state" "$name" "$home" "$iran" "$world"
