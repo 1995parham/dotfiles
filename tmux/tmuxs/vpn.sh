@@ -20,7 +20,8 @@ baly_config="$keys/vpn/baly/baly.ovpn"
 
 entries=()
 
-if [[ -r "$sb_profile" ]]; then
+# The house split is a launchd daemon, so it exists only on macOS.
+if [[ -r "$sb_profile" ]] && command -v launchctl >/dev/null 2>&1; then
     if launchctl print system/com.1995parham.sing-box-home >/dev/null 2>&1; then
         entries+=("house split   up     → disconnect	bash '$sb_profile' down")
     else
