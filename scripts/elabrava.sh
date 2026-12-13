@@ -15,7 +15,7 @@ usage() {
   '
 }
 
-# macOS 26 on Apple silicon only, for now: the Linux app (1995parham/elabrava-linux) does not exist yet.
+# macOS 27 on Apple silicon only, for now: the Linux app (1995parham/elabrava-linux) does not exist yet.
 main_brew() {
     if [[ "$(uname)" == "Darwin" ]]; then
         require_brew_cask 1995parham/tap/elabrava
