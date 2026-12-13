@@ -1,60 +1,130 @@
-#!/usr/bin/env python3
-"""Log in to the Turkcell Superonline TWiFi captive portal from the terminal.
+#!/usr/bin/env python3.15
+"""Log in to TK WiFi, Turkish Airlines' free Wi-Fi at Istanbul Airport, from the terminal.
 
-The portal (twifi-ocsgate.superonline.net) is Faraday Networks' Smartgate. It sends
-an SMS code to a phone number, then asks for the code. Usage:
+The portal (twifi-ocsgate.superonline.net) is Faraday Networks' Smartgate, run by
+Turkcell Superonline. It offers two logins: the flight details (seat, flight number,
+surname) or a Miles&Smiles membership. The script asks for each value in turn.
+It needs only the Python standard library.
 
-    twifi-login [-c ES|34] [--keep-alive] [--debug] <phone number without country code>
+    twifi-login [--keep-alive] [--debug]
 """
 
 import argparse
+import getpass
 import html
 import http.cookiejar
+import os
+import re
+import subprocess
 import sys
 import tempfile
 import time
 import urllib.parse
 import urllib.request
+from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
 
 PROBE = "http://captive.apple.com/hotspot-detect.html"
-PORTAL = "http://twifi-ocsgate.superonline.net/"
+PORTAL = "https://twifi-ocsgate.superonline.net/login"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+FORMS = {"flight": "LOGINMETHODflight", "ms": "LOGINMETHODms"}
+
+type Fields = dict[str, str]
 
 
-class Forms(HTMLParser):
-    """Collect every form with its inputs, and the country options."""
+COLOR = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
 
-    def __init__(self):
+
+class C:
+    """ANSI colors, off when NO_COLOR is set or the output is not a terminal."""
+
+    RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, BOLD, DIM, RESET = ((f"\033[{n}m" if COLOR else "") for n in ("31", "32", "33", "34", "35", "36", "1", "2", "0"))
+
+
+def info(msg: str) -> None:
+    print(f"{C.CYAN}➜{C.RESET} {msg}")
+
+
+def ok(msg: str) -> None:
+    print(f"{C.GREEN}{C.BOLD}✔ {msg}{C.RESET}")
+
+
+def warn(msg: str) -> None:
+    print(f"  {C.YELLOW}{msg}{C.RESET}", file=sys.stderr)
+
+
+def die(msg: str, page: Page | None = None) -> None:
+    print(f"{C.RED}{C.BOLD}✘ {msg}{C.RESET}", file=sys.stderr)
+    for e in page.errors if page else []:
+        print(f"  {C.RED}portal:{C.RESET} {e}", file=sys.stderr)
+    sys.exit(1)
+
+
+@dataclass(slots=True)
+class Form:
+    id: str
+    action: str
+    method: str
+    inputs: list[tuple[str, str, str]] = field(default_factory=list)  # (type, name, value)
+
+    def fields(self) -> Fields:
+        """The values a browser sends: hidden inputs, and every checkbox ticked."""
+        data: Fields = {}
+        for kind, name, value in self.inputs:
+            match kind:
+                case "hidden":
+                    data[name] = value
+                case "checkbox":
+                    data[name] = value or "on"
+        return data
+
+
+class Page(HTMLParser):
+    """Collect every form with its inputs, and the error texts."""
+
+    def __init__(self) -> None:
         super().__init__()
-        self.forms = []
-        self.countries = {}  # ISO code -> dialing code
-        self._form = None
+        self.forms: list[Form] = []
+        self.errors: list[str] = []
+        self._form: Form | None = None
+        self._error: list[str] | None = None
 
-    def handle_starttag(self, tag, attrs):
-        a = {k: (v or "") for k, v in attrs}
-        if tag == "form":
-            self._form = {"id": a.get("id", ""), "action": a.get("action", ""), "method": a.get("method", "get").upper(), "inputs": []}
-            self.forms.append(self._form)
-        elif tag in ("input", "select", "textarea") and self._form is not None and a.get("name"):
-            self._form["inputs"].append({"tag": tag, "type": a.get("type", "text").lower(), "name": a["name"], "value": html.unescape(a.get("value", "")), "placeholder": a.get("placeholder", "")})
-        elif tag == "option" and a.get("data-countrycode"):
-            self.countries.setdefault(a["data-countrycode"].upper(), a.get("value", ""))
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = {k: v or "" for k, v in attrs}
+        match tag:
+            case "form":
+                self._form = Form(a.get("id", ""), a.get("action", ""), a.get("method", "get").upper())
+                self.forms.append(self._form)
+            case "input" | "select" | "textarea" if self._form and a.get("name"):
+                self._form.inputs.append((a.get("type", "text").lower(), a["name"], html.unescape(a.get("value", ""))))
+            case "div" | "span" if re.search(r"\b(field-error|error-container)\b", a.get("class", "")):
+                self._error = []
 
-    def handle_endtag(self, tag):
+    def handle_data(self, data: str) -> None:
+        if self._error is not None:
+            self._error.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
         if tag == "form":
             self._form = None
+        elif tag in ("div", "span") and self._error is not None:
+            if text := " ".join("".join(self._error).split()):
+                self.errors.append(text)
+            self._error = None
+
+    def form(self, form_id: str) -> Form | None:
+        return next((f for f in self.forms if f.id == form_id), None)
 
 
 class Portal:
-    def __init__(self, debug):
+    def __init__(self, debug: bool) -> None:
         self.debug = debug
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         self.opener.addheaders = [("User-Agent", UA)]
         self.step = 0
 
-    def fetch(self, url, data=None):
+    def fetch(self, url: str, data: Fields | None = None) -> tuple[str, Page]:
         body = urllib.parse.urlencode(data).encode() if data is not None else None
         with self.opener.open(url, body, timeout=20) as r:
             text = r.read().decode("utf-8", "replace")
@@ -63,11 +133,19 @@ class Portal:
         if self.debug:
             path = Path(tempfile.gettempdir()) / f"twifi-step{self.step}.html"
             path.write_text(text)
-            print(f"debug: {final} -> {path}", file=sys.stderr)
-        return final, text
+            print(f"{C.DIM}debug: {final} -> {path}{C.RESET}", file=sys.stderr)
+        page = Page()
+        page.feed(text)
+        return final, page
+
+    def submit(self, url: str, form: Form, data: Fields) -> tuple[str, Page]:
+        action = urllib.parse.urljoin(url, form.action)
+        if form.method == "POST":
+            return self.fetch(action, data)
+        return self.fetch(f"{action}?{urllib.parse.urlencode(data)}")
 
 
-def online():
+def online() -> bool:
     req = urllib.request.Request(PROBE, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=8) as r:
@@ -76,103 +154,93 @@ def online():
         return False
 
 
-def parse(text):
-    p = Forms()
-    p.feed(text)
-    return p
+def wifi_login_url() -> str:
+    """The portal URL the redirect gives, built from the Wi-Fi interface's address and MAC."""
+    for dev in ("en0", "en1", "wlan0", "wlp2s0"):
+        out = subprocess.run(["ifconfig", dev], capture_output=True, text=True).stdout
+        ip = re.search(r"inet (\d+\.\d+\.\d+\.\d+)", out)
+        mac = re.search(r"(?:ether|HWaddr) ([0-9a-f:]{17})", out)
+        if ip and mac:
+            return f"{PORTAL}?{urllib.parse.urlencode({'wlanuseraddr': ip[1], 'usermac': mac[1]})}"
+    return PORTAL
 
 
-def fields(form):
-    """The values a browser sends: hidden inputs, and every checkbox ticked."""
-    data = {}
-    for i in form["inputs"]:
-        if i["type"] == "hidden":
-            data[i["name"]] = i["value"]
-        elif i["type"] == "checkbox":
-            data[i["name"]] = i["value"] or "on"
-    return data
+def ask(prompt: str, pattern: str | None = None, secret: bool = False) -> str:
+    """Ask until the answer is not empty and, when given, matches pattern."""
+    while True:
+        label = f"{C.MAGENTA}?{C.RESET} {C.BOLD}{prompt}{C.RESET}: "
+        value = (getpass.getpass(label) if secret else input(label)).strip()
+        if value and (pattern is None or re.fullmatch(pattern, value, re.IGNORECASE)):
+            return value
+        warn("Not valid, try again.")
 
 
-def die(msg):
-    print(f"twifi-login: {msg}", file=sys.stderr)
-    sys.exit(1)
+def open_portal(portal: Portal, form_id: str) -> tuple[str, Page, Form]:
+    url, page = portal.fetch(PROBE)
+    if page.form(form_id) is None:
+        # The redirect can come from JavaScript, or carry no parameters: build the URL ourselves.
+        url, page = portal.fetch(wifi_login_url())
+    if (form := page.form(form_id)) is None:
+        die(f"the portal at {url} has no {form_id} form; run again with --debug and look at the pages")
+    return url, page, form
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Log in to the TWiFi (Superonline Smartgate) captive portal.")
-    ap.add_argument("msisdn", help="phone number without the country code, for example 612345678")
-    ap.add_argument("-c", "--country", default="TR", help="ISO code (ES) or dialing code (34) of the phone; default TR")
+def keep_alive(portal: Portal, url: str) -> None:
+    keep = urllib.parse.urljoin(url, "/keep_alive")
+    info(f"Pinging {C.DIM}{keep}{C.RESET} every minute. Press Ctrl+C to stop.")
+    try:
+        while True:
+            time.sleep(60)
+            try:
+                portal.fetch(keep)
+            except OSError as e:
+                warn(f"keep_alive failed: {e}")
+    except KeyboardInterrupt:
+        print()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Log in to TK WiFi (the Superonline Smartgate portal) at Istanbul Airport.")
     ap.add_argument("--keep-alive", action="store_true", help="stay in the foreground and ping /keep_alive every minute, as the portal page does")
     ap.add_argument("--debug", action="store_true", help="save every portal page to the temporary directory")
     args = ap.parse_args()
 
+    print(f"{C.RED}{C.BOLD}✈  TK WiFi{C.RESET} {C.DIM}· İstanbul Airport{C.RESET}\n")
     if online():
-        print("Already online, nothing to do.")
+        ok("Already online, nothing to do.")
         return
 
+    print(f"  {C.BLUE}1{C.RESET}) Flight details\n  {C.BLUE}2{C.RESET}) Miles&Smiles\n")
+    method = {"1": "flight", "2": "ms"}[ask("Method [1/2]", r"[12]")]
+
     portal = Portal(args.debug)
-    url, text = portal.fetch(PROBE)
-    page = parse(text)
-    login = next((f for f in page.forms if f["id"] == "regular-login"), None)
-    if login is None:
-        # The redirect can come from JavaScript instead of HTTP: open the portal directly.
-        url, text = portal.fetch(PORTAL)
-        page = parse(text)
-        login = next((f for f in page.forms if f["id"] == "regular-login"), None)
-    if login is None:
-        die(f"no SMS login form at {url}; run again with --debug and look at the page")
+    url, page, form = open_portal(portal, FORMS[method])
+    data = form.fields() | {"approve": "on"}
 
-    if args.country.isdigit():
-        dial = args.country
-        iso = next((k for k, v in page.countries.items() if v == dial), "")
-    else:
-        iso = args.country.upper()
-        dial = page.countries.get(iso) or die(f"unknown country {iso}")
+    match method:
+        case "flight":
+            data["customAttr1"] = ask('Seat number (e.g. 12A, "00" for standby)', r"\d{1,2}[A-Z]?").upper()
+            data["customAttr2"] = re.sub(r"\D", "", ask("Flight number (e.g. TK1854)", r"(TK)?\s*\d{1,4}"))
+            data["customAttr3"] = ask("Surname")
+            info(f"Logging in with seat {C.BOLD}{data['customAttr1']}{C.RESET} on {C.BOLD}TK{data['customAttr2']}{C.RESET} ...")
+        case "ms":
+            data["customAttr1"] = re.sub(r"\D", "", ask("Miles&Smiles number (e.g. TK123456789)", r"(TK)?\s*\d{1,9}"))
+            data["customAttr2"] = ask("PIN (6 digits)", r"\d{6}", secret=True)
+            info(f"Logging in as Miles&Smiles {C.BOLD}TK{data['customAttr1']}{C.RESET} ...")
 
-    data = fields(login)
-    data.update({"type": "sms", "country": dial, "iso": iso, "msisdn": args.msisdn.lstrip("0"), "approve": "on"})
-    action = urllib.parse.urljoin(url, login["action"])
-    print(f"Asking for an SMS code for +{dial} {data['msisdn']} ...")
-    url, text = portal.fetch(action, data)
-
-    # Step two: the form that asks for the code. Its field names are not known in
-    # advance, so take the first visible text field that is not the phone number.
-    page = parse(text)
-    for form in page.forms:
-        visible = [i for i in form["inputs"] if i["tag"] == "input" and i["type"] in ("text", "tel", "number", "password") and i["name"] != "msisdn"]
-        if visible:
-            break
-    else:
-        if online():
-            print("Online.")
-            return
-        die(f"no form for the SMS code at {url}; run again with --debug and look at the page")
-
-    code_field = visible[0]
-    code = input(f"SMS code ({code_field['placeholder'] or code_field['name']}): ").strip()
-    data = fields(form)
-    data[code_field["name"]] = code
-    action = urllib.parse.urljoin(url, form["action"])
-    url, text = portal.fetch(action, data) if form["method"] == "POST" else portal.fetch(f"{action}?{urllib.parse.urlencode(data)}")
-
+    url, page = portal.submit(url, form, data)
     time.sleep(2)
     if not online():
-        die(f"still not online after the code (last page {url}); run again with --debug and look at the page")
-    print("Online.")
+        die(f"Still not online (last page {url}); run again with --debug and look at the pages", page)
+    ok("Online.")
 
     if args.keep_alive:
-        keep = urllib.parse.urljoin(url, "/keep_alive")
-        print(f"Pinging {keep} every minute. Press Ctrl+C to stop.")
-        try:
-            while True:
-                time.sleep(60)
-                try:
-                    portal.fetch(keep)
-                except OSError as e:
-                    print(f"keep_alive failed: {e}", file=sys.stderr)
-        except KeyboardInterrupt:
-            pass
+        keep_alive(portal, url)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt, EOFError:
+        print()
+        sys.exit(130)
