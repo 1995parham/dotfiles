@@ -48,6 +48,12 @@ padding = 12
 opacity = 1.0
 # Blur what is under the window, when opacity is below 1.0.
 blur = false
+# The thin bar at the right edge that shows where the screen is in
+# the history: "auto" shows it while you read the history and for a
+# second after a scroll or the pointer near the edge, "always"
+# whenever there is history, "never" not at all. Drag its knob to
+# scroll; a click above or below the knob moves a screen.
+scrollbar = "auto"
 
 [terminal]
 # The lines of output a terminal keeps above the screen, for the
@@ -157,6 +163,10 @@ notify_after = 10
 # connection, and then gives it xterm-elabrava.
 # Off: the servers stay as they are, and xterm-256color is enough there.
 ssh_terminfo = false
+# A click on what you type at the prompt moves the shell's cursor
+# there (it sends the arrow keys). Not while a program runs, in a
+# full-screen program, or in a tmux tab.
+click_moves_cursor = true
 
 [search]
 # The find bar (Command-F): the colour over each match, and over the
@@ -234,6 +244,15 @@ notify = true
 # under the tab that started it, so the programs in tmux keep
 # Elabrava's access to Documents after Elabrava quits or is upgraded.
 launch_agent = true
+# The ssh agent keeps working in tmux. Here, a client with no agent
+# (an ssh login into this Mac) no longer takes SSH_AUTH_SOCK from
+# the sessions. On a host, when your ssh config forwards the agent
+# (ForwardAgent), an ssh tab links ~/.ssh/elabrava/agent-<session>.sock
+# on the host to the forwarded agent at each connection and gives
+# the session that link, so panes keep the agent after a reconnect.
+# A shell with the shell integration takes the session's agent again
+# at a prompt when its own is gone. false changes nothing.
+ssh_agent = true
 
 [images]
 # Show the images a program sends with the kitty graphics protocol,
