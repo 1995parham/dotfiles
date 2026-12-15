@@ -17,23 +17,36 @@ root=${root:?"root must be set"}
 
 # keep a passphrase cached for 14h, so a long unattended job (e.g. a timed
 # aws-vault run from an agent with no tty for pinentry) outlives one unlock.
+# an existing line is rewritten, not kept: a conf from before this rule had
+# 600 and 7200, and only appending when missing left those in place.
 cache_ttl() {
-    grep -q "^default-cache-ttl" "$HOME/.gnupg/gpg-agent.conf" 2>/dev/null ||
-        (printf "default-cache-ttl 50400\nmax-cache-ttl 50400\n" >>"$HOME/.gnupg/gpg-agent.conf")
+    agent_option default-cache-ttl 50400
+    agent_option max-cache-ttl 50400
+}
+
+# bin/pinentry-auto (linked to ~/bin) asks in the terminal over ssh or with
+# nobody at the screen, and in a window otherwise.
+pinentry_auto() {
+    agent_option pinentry-program "$HOME/bin/pinentry-auto"
+}
+
+# set one gpg-agent.conf option, rewriting the line when the option is there.
+agent_option() {
+    local conf="$HOME/.gnupg/gpg-agent.conf" key="$1" value="$2"
+    touch "$conf"
+    if grep -q "^$key " "$conf"; then
+        # -i.bak works with both BSD and GNU sed; | because values are paths.
+        sed -i.bak "s|^$key .*|$key $value|" "$conf" && rm -f "$conf.bak"
+    else
+        printf "%s %s\n" "$key" "$value" >>"$conf"
+    fi
 }
 
 main_pacman() {
     require_pacman gnupg rng-tools
     mkdir -p "$HOME/.gnupg"
 
-    if yes_or_no "gpg" "do you have graphical user interface?"; then
-        pinentry_program="/usr/bin/pinentry-gnome3"
-    else
-        pinentry_program="/usr/bin/pinentry-tty"
-    fi
-
-    grep -i "pinentry-program $pinentry_program" "$HOME/.gnupg/gpg-agent.conf" &>/dev/null ||
-        (printf "pinentry-program %s\n" "$pinentry_program" >>"$HOME/.gnupg/gpg-agent.conf")
+    pinentry_auto
     cache_ttl
 }
 
@@ -42,17 +55,14 @@ main_apt() {
 }
 
 main_brew() {
-    require_brew pinentry-mac gpg
+    require_brew pinentry-mac pinentry gpg
 
     # gpg itself creates ~/.gnupg lazily, so on a fresh mac the append below
     # fails to open the file and takes the whole run down under `set -e`.
     mkdir -p "$HOME/.gnupg"
     chmod 0700 "$HOME/.gnupg"
 
-    pinentry_program="$(brew --prefix)/bin/pinentry-mac"
-
-    grep -i "pinentry-program $pinentry_program" "$HOME/.gnupg/gpg-agent.conf" &>/dev/null ||
-        (printf "pinentry-program %s\n" "$pinentry_program" >>"$HOME/.gnupg/gpg-agent.conf")
+    pinentry_auto
     cache_ttl
 
     # pinentry-mac reads this GPG Suite domain for its keychain settings, but

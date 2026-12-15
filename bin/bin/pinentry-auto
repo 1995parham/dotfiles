@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# gpg-agent's pinentry-program: asks in the terminal over ssh, in a window
+# otherwise. gpg-agent starts pinentry itself, so it cannot see the ssh
+# session; zshrc.shared sets PINENTRY_USER_DATA=tty in an ssh shell and gpg
+# hands that to the agent with each request. With nobody logged in at the
+# screen (a mac at its login window after a remote restart) the window would
+# wait forever where nobody sees it, so the terminal is used then as well;
+# with no terminal either, it fails at once instead of hanging.
+
+tty_pinentry() {
+    local p
+    for p in /opt/homebrew/bin/pinentry-curses /usr/local/bin/pinentry-curses \
+        /usr/bin/pinentry-curses /usr/bin/pinentry-tty; do
+        [[ -x "$p" ]] && exec "$p" "$@"
+    done
+}
+
+gui_pinentry() {
+    local p
+    for p in /opt/homebrew/bin/pinentry-mac /usr/local/bin/pinentry-mac \
+        /usr/bin/pinentry-gnome3 /usr/bin/pinentry-qt; do
+        [[ -x "$p" ]] && exec "$p" "$@"
+    done
+}
+
+no_gui_session() {
+    if [[ "$OSTYPE" == darwin* ]]; then
+        [[ "$(/usr/bin/stat -f %Su /dev/console)" != "$(id -un)" ]]
+    else
+        [[ -z "${WAYLAND_DISPLAY:-}" && -z "${DISPLAY:-}" ]]
+    fi
+}
+
+if [[ "${PINENTRY_USER_DATA:-}" == tty ]] || no_gui_session; then
+    tty_pinentry "$@"
+fi
+gui_pinentry "$@"
+tty_pinentry "$@"
+echo "pinentry-auto: no pinentry program found" >&2
+exit 1

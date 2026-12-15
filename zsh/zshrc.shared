@@ -14,6 +14,14 @@ if [[ "$OSTYPE" == "darwin"* ]] && [[ "$(ulimit -n)" == unlimited || "$(ulimit -
   ulimit -n 10240
 fi
 
+# pinentry asks on this terminal, and bin/pinentry-auto (gpg-agent's
+# pinentry-program) picks the terminal over a window in an ssh shell, where a
+# window would wait on a screen nobody sees.
+export GPG_TTY="$TTY"
+if [[ -n "$SSH_CONNECTION" ]]; then
+  export PINENTRY_USER_DATA=tty
+fi
+
 # path to your oh-my-zsh installation.
 export ZSH=$HOME/.oh-my-zsh
 
