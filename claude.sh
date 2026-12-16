@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Helpers for Claude Code's on-disk layout.
+# Helpers for Claude Code: its on-disk layout, and its install.
 #
 # Claude Code keeps per-project state under ~/.claude/projects/<encoded-cwd>,
 # where <encoded-cwd> is the absolute project path with every '/', '.' and '_'
@@ -31,4 +31,44 @@ claude_project_dir_name() {
 claude_project_dir() {
     local path="${1:?claude_project_dir: path required}"
     printf '%s/.claude/projects/%s' "${HOME}" "$(claude_project_dir_name "${path}")"
+}
+
+# require_claude
+#
+# Installs Claude Code with Anthropic's native installer, which puts the binary
+# in ~/.local/share/claude/versions/<version>, links ~/.local/bin/claude to it
+# and keeps it up to date by itself. When the native binary is there, it is
+# updated instead, and a Homebrew claude-code cask is removed: Homebrew
+# quarantines every cask it downloads, so each upgrade brings a new quarantined
+# binary, and Gatekeeper kills one started over SSH, where macOS has no screen
+# to ask on. The installer downloads with curl, which sets no quarantine flag.
+function require_claude() {
+    local native="${HOME}/.local/bin/claude"
+
+    running "require" " claude (native installer)"
+    if [[ -x "${native}" ]]; then
+        action "require" " claude update"
+        "${native}" update || true
+    else
+        local installer
+        if ! installer="$(curl -fsSL https://claude.ai/install.sh)"; then
+            message "require" "cannot download the Claude Code installer from claude.ai" "error"
+            return 1
+        fi
+        action "require" " curl -fsSL https://claude.ai/install.sh | bash"
+        if ! bash -s <<<"${installer}"; then
+            message "require" "the Claude Code installer failed" "error"
+            return 1
+        fi
+    fi
+
+    if command -v brew &>/dev/null; then
+        local cask
+        for cask in claude-code claude-code@latest; do
+            if brew list --cask --versions "${cask}" &>/dev/null; then
+                action "require" " brew uninstall --cask ${cask} (the native installer replaces it)"
+                brew uninstall --cask "${cask}"
+            fi
+        done
+    fi
 }
