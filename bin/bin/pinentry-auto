@@ -5,7 +5,9 @@
 # hands that to the agent with each request. With nobody logged in at the
 # screen (a mac at its login window after a remote restart) the window would
 # wait forever where nobody sees it, so the terminal is used then as well;
-# with no terminal either, it fails at once instead of hanging.
+# with no terminal either, it fails at once instead of hanging. On a mac,
+# Elabrava's pinentry comes first: its panel opens over the tab that runs gpg,
+# and it hands over to pinentry-mac by itself when Elabrava is not running.
 
 tty_pinentry() {
     local p
@@ -17,7 +19,8 @@ tty_pinentry() {
 
 gui_pinentry() {
     local p
-    for p in /opt/homebrew/bin/pinentry-mac /usr/local/bin/pinentry-mac \
+    for p in /Applications/Elabrava.app/Contents/Resources/bin/pinentry-elabrava \
+        /opt/homebrew/bin/pinentry-mac /usr/local/bin/pinentry-mac \
         /usr/bin/pinentry-gnome3 /usr/bin/pinentry-qt; do
         [[ -x "$p" ]] && exec "$p" "$@"
     done
