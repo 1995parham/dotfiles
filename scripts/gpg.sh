@@ -15,13 +15,14 @@ usage() {
 
 root=${root:?"root must be set"}
 
-# keep a passphrase cached for 14h, so a long unattended job (e.g. a timed
-# aws-vault run from an agent with no tty for pinentry) outlives one unlock.
+# keep a passphrase cached for 24h, so a long unattended job (e.g. a timed
+# aws-vault run from an agent with no tty for pinentry, or the upkeep sweep
+# at 05:00 utc that signs its commits) outlives one unlock in the day before.
 # an existing line is rewritten, not kept: a conf from before this rule had
 # 600 and 7200, and only appending when missing left those in place.
 cache_ttl() {
-    agent_option default-cache-ttl 50400
-    agent_option max-cache-ttl 50400
+    agent_option default-cache-ttl 86400
+    agent_option max-cache-ttl 86400
 }
 
 # bin/pinentry-auto (linked to ~/bin) asks in the terminal over ssh or with
