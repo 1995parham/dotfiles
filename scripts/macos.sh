@@ -15,6 +15,10 @@ usage() {
 
 root=${root:?"root must be set"}
 
+# gatekeeper, the quarantine flag and the firewall are macos-hardening's;
+# this script used to turn the first two off.
+export additionals=("macos-hardening")
+
 app_exists() {
     local app_path="$1"
     if [ -d "$app_path" ]; then
@@ -66,9 +70,6 @@ main_brew() {
     # Close any open System Preferences panes, to prevent them from overriding
     # settings we're about to change
     osascript -e 'tell application "System Preferences" to quit'
-
-    # Disable the “Are you sure you want to open this application?” dialog
-    defaults write com.apple.LaunchServices LSQuarantine -bool false
 
     # Set highlight color to orange
     defaults write NSGlobalDomain AppleAccentColor -int 1
@@ -256,10 +257,6 @@ main_brew() {
     sudo systemsetup -settimezone Europe/Madrid
     sudo systemsetup -setusingnetworktime on
     sudo systemsetup -setnetworktimeserver pool.ntp.org
-
-    # Disable gatekeeper
-    msg 'Globally disabling the assessment system needs to be confirmed in System Settings means you need set application source from anywhere in the system settings' 'error'
-    sudo spctl --master-disable || true
 
     ok 'Menu bar and control center configured'
 

@@ -142,6 +142,8 @@ For macOS setup, run the following scripts:
 ./start.sh brew
 # configure osx with Parham's preferences.
 ./start.sh macos
+# turn on gatekeeper, the firewall and security updates, and install lulu, blockblock and knockknock.
+./start.sh macos-hardening
 ```
 
 To install these `dotfiles` on a fresh system, run the following command:
@@ -228,6 +230,7 @@ Here are some popular setup commands you might want to run:
 # macOS specific
 ./start.sh brew         # Install Homebrew
 ./start.sh macos        # Apply macOS preferences
+./start.sh macos-hardening  # Gatekeeper, firewall, security updates, Objective-See tools
 
 # Linux specific
 ./start.sh i3           # Set up i3 window manager
