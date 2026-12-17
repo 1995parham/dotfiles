@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # ~/.bash_profile is a link to this file in the dotfiles, on every machine.
 # a login shell reads only this file, so it reads ~/.bashrc, which has the rest.
-# only an interactive shell reads it: bashrc.shared calls `bind`, which fails
-# without line editing (`bash -l -c ...`, a command over ssh).
+# bashrc stops by itself in a shell that is not interactive.
 
-if [[ $- == *i* ]] && [ -f "$HOME/.bashrc" ]; then
+if [ -f "$HOME/.bashrc" ]; then
     # shellcheck source=bash/bashrc
     source "$HOME/.bashrc"
 fi
