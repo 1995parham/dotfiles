@@ -4,6 +4,10 @@
 # shows it: look at each such change before you commit or revert it.
 # lines for one machine only go to hosts/<host>/bash/bashrc.
 
+# a shell that is not interactive (scp, rsync, `bash -c`) stops here: the
+# shared file binds keys and prints escape codes, which break such programs.
+[[ $- != *i* ]] && return
+
 # shellcheck source=bash/bashrc.shared
 source "$HOME/.bashrc.shared"
 
