@@ -579,6 +579,19 @@ main() {
 }
 ```
 
+### Shell Startup Files
+
+`~/.zshrc`, `~/.zprofile`, `~/.bashrc` and `~/.bash_profile` are links to `zsh/zshrc`, `zsh/zprofile`,
+`bash/bashrc` and `bash/bash_profile` on every machine (`zsh.sh`, `bash.sh`). A plain file found there is
+moved aside once as `~/.<name>.before-dotfiles.<time>`. The links are a security control: a program that
+adds lines to a startup file changes the repository, and `git status` shows it.
+
+- **Never append to a startup file from a script.** Put the line in the shared file, guarded so that it does
+  nothing where the tool is missing (`[[ -d ... ]]`, `[[ -s ... ]]`), as `zsh/zshrc` does for openjdk and nvm.
+- **A line for one machine only** goes to `hosts/<host>/zsh/zshrc`, `hosts/<host>/zsh/zprofile` or
+  `hosts/<host>/bash/bashrc`; the shared file reads it when it exists.
+- **Kiri's block stays as Kiri writes it**, marker comment included, so `kiri setup` finds it and adds nothing.
+
 ### Service Setup
 ```bash
 main_pacman() {

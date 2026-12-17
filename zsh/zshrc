@@ -1,0 +1,34 @@
+#!/bin/zsh
+# ~/.zshrc is a link to this file in the dotfiles, on every machine. a program
+# that adds lines to ~/.zshrc changes the repository, and `git status` there
+# shows it: look at each such change before you commit or revert it.
+# lines for one machine only go to hosts/<host>/zsh/zshrc.
+
+# homebrew's completions must be on fpath before oh-my-zsh runs compinit in
+# zshrc.shared; zshenv already ran `brew shellenv`.
+if [[ -n "$HOMEBREW_PREFIX" ]]; then
+  fpath=("$HOMEBREW_PREFIX/share/zsh-completions" "$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+fi
+
+source "$HOME/.zshrc.shared"
+
+# java from homebrew's openjdk@21 (java.sh installs it)
+if [[ -d "$HOMEBREW_PREFIX/opt/openjdk@21/bin" ]]; then
+  path=("$HOMEBREW_PREFIX/opt/openjdk@21/bin" $path)
+fi
+
+# nvm from homebrew on macos, or from the aur package on arch linux (nvm.sh)
+if [[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ]]; then
+  export NVM_DIR="$HOME/.nvm"
+  source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
+elif [[ -s /usr/share/nvm/init-nvm.sh ]]; then
+  source /usr/share/nvm/init-nvm.sh
+fi
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
+
+# this machine's own lines
+if [[ -f "$DOTFILES_ROOT/hosts/${HOST%%.*}/zsh/zshrc" ]]; then
+  source "$DOTFILES_ROOT/hosts/${HOST%%.*}/zsh/zshrc"
+fi

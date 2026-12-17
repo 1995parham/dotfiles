@@ -14,8 +14,4 @@ main_pacman() {
     require_aur nvm
 }
 
-main() {
-    if ! grep -q "source /usr/share/nvm/init-nvm.sh" "$HOME/.zshrc"; then
-        echo 'source /usr/share/nvm/init-nvm.sh' >>"$HOME/.zshrc"
-    fi
-}
+# zsh/zshrc loads nvm when /usr/share/nvm/init-nvm.sh is there

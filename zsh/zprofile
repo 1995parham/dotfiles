@@ -1,0 +1,24 @@
+#!/bin/zsh
+# ~/.zprofile is a link to this file in the dotfiles, on every machine; see
+# zshrc for why. lines for one machine only go to hosts/<host>/zsh/zprofile.
+
+# /etc/zprofile's path_helper puts the system folders in front of homebrew's
+# again in a login shell, so run `brew shellenv` once more after it.
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -x /usr/local/bin/brew ]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+# swift toolchains from swiftly (swift.sh)
+if [ -f "$HOME/.swiftly/env.sh" ]; then
+  source "$HOME/.swiftly/env.sh"
+fi
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
+
+# this machine's own lines
+if [[ -f "${${(%):-%x}:A:h:h}/hosts/${HOST%%.*}/zsh/zprofile" ]]; then
+  source "${${(%):-%x}:A:h:h}/hosts/${HOST%%.*}/zsh/zprofile"
+fi

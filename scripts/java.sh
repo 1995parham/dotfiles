@@ -33,15 +33,8 @@ main_pacman() {
 
 main_brew() {
     msg "install scala because of the queen"
+    # zsh/zshrc and bash/bashrc put openjdk@21 on the PATH when it is installed
     require_brew openjdk@21 sbt gradle
-
-    if ! grep -q -F "export PATH=\"/opt/homebrew/opt/openjdk@21/bin:\$PATH\"" "$HOME/.bashrc"; then
-        echo "export PATH=\"/opt/homebrew/opt/openjdk@21/bin:\$PATH\"" | tee -a "$HOME/.bashrc"
-    fi
-
-    if ! grep -q -F "export PATH=\"/opt/homebrew/opt/openjdk@21/bin:\$PATH\"" "$HOME/.zshrc"; then
-        echo "export PATH=\"/opt/homebrew/opt/openjdk@21/bin:\$PATH\"" | tee -a "$HOME/.zshrc"
-    fi
 }
 
 main() {

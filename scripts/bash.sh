@@ -15,16 +15,6 @@ usage() {
 
 root=${root:?"root must be set"}
 
-pre_main() {
-    msg "create bashrc if it doesn't exist"
-    if [ ! -f "$HOME/.bashrc" ]; then
-        if ! echo '#!/usr/bin/env bash' >"$HOME/.bashrc"; then
-            msg 'failed to create .bashrc file' 'error'
-            return 1
-        fi
-    fi
-}
-
 main_pacman() {
     require_pacman bash bash-completion
 }
@@ -50,13 +40,29 @@ main_brew() {
 }
 
 main() {
+    # ~/.bashrc and ~/.bash_profile are links to the shared files, so a
+    # program that adds lines to them changes the repository, where git shows it.
+    bash_adopt bashrc
+    bash_adopt bash_profile
     dotfile "bash" "bashrc.shared"
+}
 
-    msg "source bashrc.shared in bashrc"
-    if ! grep -qF "source \"\$HOME/.bashrc.shared\"" "$HOME/.bashrc"; then
-        if ! echo "source \"\$HOME/.bashrc.shared\"" | tee -a "$HOME/.bashrc" >/dev/null; then
-            msg 'failed to append source command to .bashrc' 'error'
+# bash_adopt <name>: move a plain ~/.<name> aside once, then link bash/<name>.
+# the old file keeps what installers wrote; a line this machine still needs
+# goes to hosts/<host>/bash/bashrc.
+bash_adopt() {
+    local name=$1
+    local file="$HOME/.${name}"
+
+    if [ -f "${file}" ] && [ ! -L "${file}" ]; then
+        local backup
+        backup="${file}.before-dotfiles.$(date +%Y%m%d%H%M%S)"
+        if ! mv "${file}" "${backup}"; then
+            msg "failed to move ${file} aside" 'error'
             return 1
         fi
+        msg "moved ${file} to ${backup}: move what this machine still needs to hosts/$(_host_short)/bash/bashrc" 'warning'
     fi
+
+    dotfile "bash" "${name}"
 }

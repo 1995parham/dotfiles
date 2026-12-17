@@ -46,25 +46,8 @@ main_brew() {
         return 1
     fi
 
-    if [ ! -f "$HOME/.zprofile" ]; then
-        if ! touch "$HOME/.zprofile"; then
-            msg 'failed to create .zprofile file' 'error'
-            return 1
-        fi
-    fi
-
-    # shellcheck disable=2016
-    local shellenv_line='eval "$('"$brew_path"' shellenv)"'
-    if ! grep -q -F "$brew_path shellenv" "$HOME/.zprofile"; then
-        msg 'adding brew shellenv to .zprofile'
-        if ! (
-            echo
-            echo "$shellenv_line"
-        ) | tee -a "$HOME/.zprofile" >/dev/null; then
-            msg 'failed to append to .zprofile' 'error'
-            return 1
-        fi
-    fi
+    # zsh/zshenv and zsh/zprofile run `brew shellenv` for every shell once
+    # zsh.sh links them; nothing is written to ~/.zprofile here.
 
     # provides brew in the current shell
     eval "$("$brew_path" shellenv)"

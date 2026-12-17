@@ -13,6 +13,10 @@ if [ -f "$dotfiles_source/bash/proxy.sh" ]; then
     source "$dotfiles_source/bash/proxy.sh"
 fi
 
+# no telemetry and no first-run banner from the dotnet cli
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_NOLOGO=1
+
 bind 'TAB: menu-complete'
 bind '"\e[Z": menu-complete-backward'
 

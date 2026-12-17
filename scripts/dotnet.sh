@@ -78,34 +78,12 @@ dotnet_check_sdk() {
 }
 
 dotnet_configure() {
-    msg 'opt out of telemetry and the first-run banner'
-
-    # These are read from the environment, so they belong in the shell config
-    # rather than in a dotnet-side config file.
-    dotnet_env DOTNET_CLI_TELEMETRY_OPTOUT 1
-    dotnet_env DOTNET_NOLOGO 1
+    # zsh/zshenv and bash/bashrc.shared opt out of telemetry and the
+    # first-run banner; set them here too for the rest of this run.
+    export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 
     msg 'installed runtimes:'
     dotnet --list-runtimes
-}
-
-# Append an export to bash and zsh once, matching how java.sh extends PATH.
-dotnet_env() {
-    local name=$1
-    local value=$2
-    local line="export ${name}=${value}"
-
-    local rc
-    for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
-        [ -f "$rc" ] || continue
-
-        if ! grep -q -F "$line" "$rc"; then
-            echo "$line" | tee -a "$rc" >/dev/null
-            msg "added ${name} to $(basename "$rc")"
-        fi
-    done
-
-    export "${name}=${value}"
 }
 
 dotnet_install_tools() {

@@ -64,6 +64,14 @@ path+=(
 
 # }}}
 
+# dotnet {{{
+
+# no telemetry and no first-run banner from the dotnet cli
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_NOLOGO=1
+
+# }}}
+
 # languages {{{
 
 # you may need to manually set your language environment.

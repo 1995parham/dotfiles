@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# ~/.bash_profile is a link to this file in the dotfiles, on every machine.
+# a login shell reads only this file, so it reads ~/.bashrc, which has the rest.
+
+if [ -f "$HOME/.bashrc" ]; then
+    # shellcheck source=bash/bashrc
+    source "$HOME/.bashrc"
+fi
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac

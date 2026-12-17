@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# ~/.bashrc is a link to this file in the dotfiles, on every machine. a program
+# that adds lines to ~/.bashrc changes the repository, and `git status` there
+# shows it: look at each such change before you commit or revert it.
+# lines for one machine only go to hosts/<host>/bash/bashrc.
+
+# shellcheck source=bash/bashrc.shared
+source "$HOME/.bashrc.shared"
+
+# java from homebrew's openjdk@21 (java.sh installs it)
+if [ -d "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/openjdk@21/bin" ]; then
+    export PATH="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/openjdk@21/bin:$PATH"
+fi
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
+
+# this machine's own lines
+if [ -f "$DOTFILES_ROOT/hosts/${HOSTNAME%%.*}/bash/bashrc" ]; then
+    # shellcheck disable=SC1090
+    source "$DOTFILES_ROOT/hosts/${HOSTNAME%%.*}/bash/bashrc"
+fi
