@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 usage() {
-    echo "The free app that makes your Internet safer (even when you are using speedify)"
+    echo "The free app that makes your Internet safer"
 
     # shellcheck disable=1004,2016
     echo '

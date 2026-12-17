@@ -18,7 +18,6 @@
         "network#home"
     ],
     "modules-right": [
-        "network#speedify",
         "network#xvpn"
     ],
     "idle_inhibitor": {
@@ -45,11 +44,6 @@
     "network#home": {
         "interface": "home",
         "format": "{ipaddr} ",
-        "format-disconnected": ""
-    },
-    "network#speedify": {
-        "interface": "connectify0",
-        "format": "{ifname}: {ipaddr}",
         "format-disconnected": ""
     },
     "network#xvpn": {
