@@ -13,7 +13,7 @@
 # (bash/aliases), so they run in an interactive zsh, which loads them.
 set -u
 
-keys="${KEYS_ROOT:-$HOME/Documents/Git/parham/keys}"
+keys="${KEYS_ROOT:-$HOME/Documents/Git/parham/1995parham/keys}"
 sb_profile="$keys/vpn/home/sing-box/sb-profile.sh"
 cisco=/opt/cisco/secureclient/bin/vpn
 baly_config="$keys/vpn/baly/baly.ovpn"
