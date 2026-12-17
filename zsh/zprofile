@@ -1,4 +1,3 @@
-#!/bin/zsh
 # ~/.zprofile is a link to this file in the dotfiles, on every machine; see
 # zshrc for why. lines for one machine only go to hosts/<host>/zsh/zprofile.
 
