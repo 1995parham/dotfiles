@@ -17,7 +17,7 @@ dotfiles/
 ├── companies/             # logos/assets used by prompts and configs
 ├── conf/                  # small configs without their own directory (htop, aria2, ...)
 ├── <module>/              # one directory per tool: zsh, git, tmux, ghostty, starship, ...
-├── .github/workflows/     # CI: install.yaml + sh-lint.yaml
+├── .github/workflows/     # CI: install.yaml, install-macos.yaml + sh-lint.yaml
 ├── .editorconfig          # 4-space indentation everywhere
 ├── .stylua.toml           # lua formatting rules (checked in CI)
 └── .markdownlint.json     # markdown lint rules
@@ -714,8 +714,10 @@ assert_retval <command...> <expected-exit-code>
 CI (`.github/workflows/`):
 - `sh-lint.yaml` — `luizm/action-sh-checker` (shellcheck with `SHELLCHECK_OPTS: -x -o quote-safe-variables`, plus
   shfmt), excluding `scripts/lib/` and `start.sh`; and `stylua --check .` for Lua files.
-- `install.yaml` — runs `./start.sh -y env` and `./install.sh -y` on ubuntu-latest and
-  macos-latest, then verifies symlinks and that the required binaries are on `PATH`.
+- `install.yaml` — runs `./start.sh -y env` and `./install.sh -y` on ubuntu-latest, then verifies
+  symlinks and that the required binaries are on `PATH`.
+- `install-macos.yaml` — the same on macos-latest, after `./start.sh -y brew` and `./start.sh -y bash`.
+  It is a separate workflow because GitHub often has no free macOS runner, and that fails the run.
 
 Style: 4-space indent everywhere (`.editorconfig`), `#!/usr/bin/env bash` shebang, and code
 must be shellcheck-clean with `-x -o quote-safe-variables` since scripts rely on sourced library files.
