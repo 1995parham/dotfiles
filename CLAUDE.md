@@ -14,7 +14,6 @@ dotfiles/
 ├── scripts/               # setup scripts, one per module (see below)
 ├── hosts/<host>/          # host-specific overrides (scripts + configs)
 ├── bin/bin/               # personal scripts, linked to ~/bin by install.sh
-├── secrets/               # encrypted material (e.g. github-token-keys.enc)
 ├── companies/             # logos/assets used by prompts and configs
 ├── conf/                  # small configs without their own directory (htop, aria2, ...)
 ├── <module>/              # one directory per tool: zsh, git, tmux, ghostty, starship, ...
