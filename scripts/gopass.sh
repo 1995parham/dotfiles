@@ -98,7 +98,7 @@ main() {
     msg "clone the password repository"
     # one shared store: every user's key is a recipient in its .gpg-id,
     # so there is no separate repository to clone.
-    gopass clone --check-keys=false git@github.com:parham-alvani/passwords || true
+    gopass clone --check-keys=false git@github.com:1995parham/passwords || true
 }
 
 main_elaheh() {
