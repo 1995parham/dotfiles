@@ -12,8 +12,6 @@ usage() {
   '
 }
 
-export dependencies=("gpg")
-
 main_apt() {
     gopass-upstall
 }
@@ -80,10 +78,9 @@ main() {
 
     # Most sites require user verification for a passkey. gopass reports it
     # only with this option, so without it pilar refuses the ceremony and the
-    # browser saves the passkey in its own store instead. A pinentry
-    # confirmation then counts as verified, which is safe while the GPG key
-    # has a passphrase. gopass reads it only from the user's config, never
-    # from the store's.
+    # browser saves the passkey in its own store instead. The Touch ID prompt
+    # that opens gopass's age keyring then counts as verified. gopass reads
+    # it only from the user's config, never from the store's.
     msg "let gopass verify the user of a passkey"
     gopass config passkey.user-verification true >/dev/null ||
         msg "passkey.user-verification was not set" "error"
@@ -96,9 +93,9 @@ main() {
     fi
 
     msg "clone the password repository"
-    # one shared store: every user's key is a recipient in its .gpg-id,
-    # so there is no separate repository to clone.
-    gopass clone --check-keys=false git@github.com:1995parham/passwords || true
+    # one store, encrypted with age to the keys in its .age-recipients; the
+    # keyring that holds the key comes from the keys repository.
+    gopass clone --crypto age git@github.com:1995parham/passwords || true
 }
 
 main_elaheh() {
