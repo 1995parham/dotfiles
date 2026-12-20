@@ -96,7 +96,7 @@ This repository provides configurations for 65+ tools and applications, organize
 - **Display Info**: fastfetch
 - **Archive Tools**: Custom extraction scripts
 - **Proxy**: Configuration helpers
-- **Security**: Secrets management templates
+- **Security**: Secrets management templates, 1Password (app and `op`)
 
 For a complete list of available installation scripts, run `./start.sh list`.
 
