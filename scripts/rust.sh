@@ -30,15 +30,19 @@ main_apt() {
 main_brew() {
     require_brew rustup cargo-edit cargo-expand
 
-    # the rustup of homebrew is keg-only: nothing of it is on PATH. rustup-init puts rustup and
-    # its proxies (cargo, rustc) into ~/.cargo/bin, which zshenv already has on PATH.
-    if [[ ! -x "$HOME/.cargo/bin/rustup" ]]; then
-        msg 'you know, osx always different'
-        "$(brew --prefix rustup)/bin/rustup-init" --no-modify-path --default-toolchain none -y
-    fi
+    # the rustup of homebrew is keg-only: nothing of it is on PATH, and since rustup 1.29 it has
+    # no rustup-init. its libexec/bin holds the real binary and its proxies (cargo, rustc), which
+    # are links to it that pick the tool by their own name. link each one into ~/.cargo/bin,
+    # which zshenv already has on PATH, through the opt path that a brew upgrade keeps.
+    # bin/ holds shell wrappers instead, which lose the name, so they cannot be linked.
+    msg 'you know, osx always different'
+    mkdir -p "$HOME/.cargo/bin"
+    local tool
+    for tool in "$(brew --prefix rustup)"/libexec/bin/*; do
+        ln -sfn "$tool" "$HOME/.cargo/bin/${tool##*/}"
+    done
 
-    # shellcheck disable=1091
-    source "$HOME/.cargo/env"
+    export PATH="$HOME/.cargo/bin:$PATH"
 }
 
 main() {
