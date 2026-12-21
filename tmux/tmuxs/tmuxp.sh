@@ -1,6 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# The popup inherits the tmux server's environment, and a server started over
+# SSH with a bare `tmux new-session` has no linuxbrew on PATH: fzf, tmuxp, fd
+# and bat are then not found and the picker closes without a word. Look for
+# brew in its default prefix, or in the home folder for a machine without sudo.
+if [[ "$OSTYPE" != "darwin"* ]] && [ -z "${HOMEBREW_PREFIX:-}" ]; then
+    for _brew in /home/linuxbrew/.linuxbrew/bin/brew "$HOME/.linuxbrew/bin/brew"; do
+        if [ -x "$_brew" ]; then
+            eval "$("$_brew" shellenv)"
+            break
+        fi
+    done
+    unset _brew
+fi
+
+for tool in fzf tmuxp; do
+    if ! command -v "$tool" >/dev/null; then
+        echo "$tool not found on PATH ($PATH)" >&2
+        read -rsn1 -p "Press any key to close" || true
+        exit 1
+    fi
+done
+
 config_dir="$HOME/.config/tmuxp"
 
 # Find all yaml files; hosts/ holds each host's Main layout, which main.yaml
