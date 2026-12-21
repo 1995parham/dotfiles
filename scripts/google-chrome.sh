@@ -20,7 +20,6 @@ pre_main() {
 
 main_brew() {
     require_brew_cask google-chrome
-    require_brew_cask google-chrome@beta
     require_brew defaultbrowser
 
     # gopass-jsonapi configure would replace the manifest of the puente host,
@@ -30,10 +29,6 @@ main_brew() {
     elif [[ "$(command -v gopass-jsonapi)" ]]; then
         msg 'install gopass-jsonapi native host for google chrome'
         gopass-jsonapi configure --browser chrome
-
-        msg 'install gopass-jsonapi native host for google chrome beta'
-        gopass-jsonapi configure --browser chrome --path "$HOME/Library/Application Support/Google/Chrome Beta" \
-            --manifest-path "$HOME/Library/Application Support/Google/Chrome Beta/NativeMessagingHosts/com.justwatch.gopass.json"
     fi
 
     defaultbrowser chrome
