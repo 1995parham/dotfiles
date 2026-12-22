@@ -121,40 +121,6 @@ if command -v k9s &>/dev/null; then
     export K9S_CONFIG_DIR="$HOME/.config/k9s"
 fi
 
-# navi, an interactive cheatsheet tool for the command-line
-_navi_call() {
-    local result
-    result="$(navi "$@" </dev/tty)"
-    printf "%s" "$result"
-}
-
-_navi_widget() {
-    local -r input="${READLINE_LINE}"
-    local -r last_command="$(echo "${input}" | navi fn widget::last_command)"
-
-    if [ -z "${last_command}" ]; then
-        local -r output="$(_navi_call --print)"
-    else
-        local -r find="${last_command}_NAVIEND"
-        local -r replacement="$(_navi_call --print --query "$last_command")"
-        local output="$input"
-        if [ -n "$replacement" ]; then
-            output="${input}_NAVIEND"
-            # quote the pattern so it is not read as a glob, and escape & in the
-            # replacement (patsub_replacement is on by default since bash 5.2, so
-            # a bare & would expand to the matched text and corrupt the snippet).
-            output="${output//"$find"/${replacement//&/\\&}}"
-        fi
-    fi
-
-    READLINE_LINE="$output"
-    READLINE_POINT=${#READLINE_LINE}
-}
-
-if command -v navi &>/dev/null; then
-    bind -x '"\C-h": _navi_widget'
-fi
-
 # using krew to install kubectl plugins and then running them
 if [ -d "${KREW_ROOT:-$HOME/.krew}" ]; then
     export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"

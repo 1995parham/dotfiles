@@ -87,7 +87,6 @@ This repository provides configurations for 65+ tools and applications, organize
 
 - **Calendar**: khal (calendar)
 - **Contacts**: khard (contacts)
-- **Notes**: navi (cheatsheets)
 - **Time Tracking**: wakatime
 - **Screenshots**: Configuration scripts
 

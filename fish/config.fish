@@ -19,28 +19,6 @@ end
 
 set -gx DOTFILES_ROOT $(realpath "$(dirname (realpath ~/.config/fish/config.fish ))/..")
 
-# navi smart-replace widget. define the function for every session; it is only
-# *bound* to a key in interactive sessions below.
-function _navi_smart_replace
-    set -l current_process (commandline -p | string trim)
-
-    if test -z "$current_process"
-        commandline -i (navi --print)
-    else
-        set -l best_match (navi --print --best-match --query "$current_process")
-
-        if test -z "$best_match"
-            commandline -p (navi --print --query "$current_process")
-        else if test "$current_process" != "$best_match"
-            commandline -p $best_match
-        else
-            commandline -p (navi --print --query "$current_process")
-        end
-    end
-
-    commandline -f repaint
-end
-
 # using fish in neovim terminal mode. neovim defines $NVIM in terminal mode and
 # based on it we use nvr instead of a nested neovim, etc.
 if test -n "$NVIM"
@@ -66,15 +44,5 @@ if status is-interactive
         abbr -a l 'eza -la --group-directories-first --git'
         abbr -a ls-la 'eza -la --group-directories-first --git'
         abbr -a lt 'eza --tree --level=2 --group-directories-first'
-    end
-
-    # navi cheatsheet on Ctrl-H (matches the zsh/bash bindings). fish 4.x
-    # named-key syntax instead of the deprecated \ch escape form.
-    if type -q navi
-        if test "$fish_key_bindings" = fish_default_key_bindings
-            bind ctrl-h _navi_smart_replace
-        else
-            bind -M insert ctrl-h _navi_smart_replace
-        end
     end
 end

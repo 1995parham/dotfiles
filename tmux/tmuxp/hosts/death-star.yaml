@@ -18,10 +18,6 @@ windows:
             shell_command:
                 - git pull origin main &> /dev/null
                 - figlet 'Keep your love life private' | lolcat -S 57
-          - shell_command:
-                - cd "$(navi info cheats-path)/1995parham__cheats"
-                - git pull origin main &> /dev/null
-                - figlet 'I cannot remember anything' | lolcat -S 57
 
     - window_name: scratch 📝
       layout: tiled

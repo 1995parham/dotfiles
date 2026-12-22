@@ -1,6 +1,6 @@
 ---
-# the ShippyPro Mac: ShippyPro's keys take the place of navi in the dotfiles
-# window, and there is no dijo here.
+# the ShippyPro Mac: ShippyPro's keys are in the dotfiles window too, and there
+# is no dijo here.
 session_name: Main
 windows:
     - window_name: dotfiles 🔨
