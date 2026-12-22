@@ -4,9 +4,9 @@
 # It lists each VPN this machine has with its state, and the action that
 # changes it: the house split (the always-on sing-box daemon of the keys repo,
 # Iranian addresses through the house), the Snapp DC VPN (Cisco Secure Client)
-# and the Baly VPN (OpenVPN with Google SSO). The action runs here in the
-# popup, because each one can ask for something: sudo for the house split and
-# Baly, gopass for Snapp, a browser login for Baly. The status line shows the
+# and the Baly VPN (OpenVPN Connect with Google SSO). The action runs here in the
+# popup, because each one can ask for something: sudo for the house split,
+# gopass for Snapp, a browser login for Baly. The status line shows the
 # result (tunnel-badge.sh, snapp-vpn-badge.sh, baly-vpn-badge.sh).
 #
 # snapp-vpn and baly-vpn are shell functions from the keys repo
@@ -16,7 +16,7 @@ set -u
 keys="${KEYS_ROOT:-$HOME/Documents/Git/parham/1995parham/keys}"
 sb_profile="$keys/vpn/home/sing-box/sb-profile.sh"
 cisco=/opt/cisco/secureclient/bin/vpn
-baly_config="$keys/vpn/baly/baly.ovpn"
+baly_app="/Applications/OpenVPN Connect/OpenVPN Connect.app"
 
 entries=()
 
@@ -37,8 +37,8 @@ if [[ -x "$cisco" ]]; then
     fi
 fi
 
-if [[ -r "$baly_config" ]] && command -v openvpn >/dev/null 2>&1; then
-    if pgrep -f "openvpn --config .*baly\.ovpn" >/dev/null 2>&1; then
+if [[ -d "$baly_app" ]]; then
+    if scutil --nc status vpn.baly.iq 2>/dev/null | grep -qx 'Connected'; then
         entries+=("baly          up     → disconnect	zsh -ic 'baly-vpn disconnect'")
     else
         entries+=("baly          down   → connect	zsh -ic 'baly-vpn connect'")

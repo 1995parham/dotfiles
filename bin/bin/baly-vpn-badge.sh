@@ -10,7 +10,7 @@
 # green (#d2fc9e) or the bell's red (#ff5c7a). tmux reads the #[...] styles in
 # the output of #(...).
 #
-# Two VPNs route Baly's 10.40.0.0/16: the Baly OpenVPN (vpn-baly, a 10.40/16
+# Two VPNs route Baly's 10.40.0.0/16: OpenVPN Connect (vpn-baly, a 10.40/16
 # route) and the Snapp Cisco VPN (snapp-vpn, a 10.40/15 route). The Snapp VPN
 # keeps its route even when Snapp stops carrying Baly traffic, so a route is
 # not access: the badge looks for a utun route that covers GitLab's address,
