@@ -289,7 +289,7 @@ auto_secure_input = true
 # colour it by the name in its title. Each rule is "kind:pattern
 # colour" (host, session, folder or title); the first that matches
 # colours the tab. The list stays on one line.
-rules = ["session:Main bright-yellow", "session:Hatchup IO yellow", "session:Avee Health green", "session:Raha Cloud blue", "session:Learning magenta", "title:*Hatchup IO* yellow", "title:*Avee Health* green", "title:*Raha Cloud* blue", "title:*Learning* magenta"]
+rules = ["session:Main bright-yellow", "session:Avee Health green", "session:Raha Cloud blue", "session:Learning magenta", "title:*Avee Health* green", "title:*Raha Cloud* blue", "title:*Learning* magenta"]
 # The colour as a strip under the tab bar and as a square before the
 # title (the tab's icon takes the square while the tab bar shows).
 style = "both"

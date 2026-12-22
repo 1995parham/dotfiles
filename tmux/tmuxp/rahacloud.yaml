@@ -40,15 +40,6 @@ windows:
                 - nvim
             focus: true
 
-    - window_name: hatchup-applications 🏢
-      layout: tiled
-      start_directory: ~/Documents/Git/hatchup/hatchup-io
-      panes:
-          - pane
-          - pane
-          - pane
-          - pane
-
     - window_name: joghd 🦉
       layout: tiled
       start_directory: ~/Documents/Git/parham/rahacloud/joghd
