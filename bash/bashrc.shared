@@ -165,9 +165,6 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     # the slow `brew` ruby wrapper on every startup; fall back if unset.
     brew_path="${HOMEBREW_PREFIX:-$(brew --prefix)}"
 
-    # require explicit `brew trust` for non-official taps
-    export HOMEBREW_REQUIRE_TAP_TRUST=1
-
     # brew info coreutils
     # all commands have been installed with the prefix 'g'.
     # if you really need to use these commands with their normal names, you

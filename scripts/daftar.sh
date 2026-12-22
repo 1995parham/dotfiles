@@ -36,7 +36,7 @@ main_pacman() {
 }
 
 main_brew() {
-    # HOMEBREW_REQUIRE_TAP_TRUST=1 (set in our shell env) refuses a tap that is not trusted.
+    # brew refuses a tap that is not trusted.
     # brew.sh trusts it too; this covers a machine where brew.sh did not run since the move.
     if ! brew trust --tap elcuaderno/tap >/dev/null 2>&1; then
         msg "failed to trust tap elcuaderno/tap" 'error'

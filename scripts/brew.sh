@@ -58,8 +58,8 @@ main_brew() {
     # provides brew in the current shell
     eval "$("$brew_path" shellenv)"
 
-    # HOMEBREW_REQUIRE_TAP_TRUST=1 (zsh/zshenv and bash/bashrc.shared set it)
-    # makes brew refuse to load non-official taps until they are trusted, so
+    # brew refuses to load non-official taps until they are trusted (the
+    # default since Homebrew 7; HOMEBREW_REQUIRE_TAP_TRUST is deprecated), so
     # pre-trust the ones these dotfiles actually install from. `brew trust` is
     # idempotent and accepts taps that have not been tapped yet. a script that
     # only some machines run trusts its own tap (kiri.sh).

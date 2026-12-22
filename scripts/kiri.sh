@@ -91,7 +91,7 @@ main_brew() {
         kiri_remove_docker_desktop || return 1
     fi
 
-    # HOMEBREW_REQUIRE_TAP_TRUST=1 (set in our shell env) refuses a tap that is not trusted.
+    # brew refuses a tap that is not trusted.
     # the trust is here and not in brew.sh, so only a machine that asks for kiri trusts the tap.
     if ! brew trust --tap "${kiri_tap}" >/dev/null 2>&1; then
         msg "failed to trust tap ${kiri_tap}" 'error'
