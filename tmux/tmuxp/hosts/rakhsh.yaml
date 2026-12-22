@@ -23,7 +23,8 @@ windows:
       layout: tiled
       start_directory: ~/Downloads
       panes:
-          - pane
+          - shell_command:
+                - ~/.config/tmuxs/visible.sh && chafa $DOTFILES_ROOT/companies/rakhsh.png --size 80 --clear
           - pane
           - pane
           - pane
