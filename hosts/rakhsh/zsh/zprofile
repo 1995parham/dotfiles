@@ -1,0 +1,4 @@
+# rakhsh's own lines; zsh/zprofile reads this file at its end.
+
+# launchers of the jetbrains toolbox (pycharm)
+path+=("$HOME/Library/Application Support/JetBrains/Toolbox/scripts"(N-/))

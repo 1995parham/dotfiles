@@ -1,0 +1,6 @@
+# rakhsh's own lines; zsh/zshrc reads this file at its end.
+
+# gopass locks its age identities with a passphrase, which is in the login
+# keychain. the password store itself opens only with touch id.
+GOPASS_AGE_PASSWORD="$(security find-generic-password -a "$USER" -s gopass-age-keyring -w 2>/dev/null)"
+export GOPASS_AGE_PASSWORD
