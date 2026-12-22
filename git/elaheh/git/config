@@ -22,9 +22,17 @@
 [user]
   name = Elaheh Dastan
   email = elahe.dstn@gmail.com
-  # ed25519, expires 2028-06-24. installed by keys' `./start.sh gpg
-  # elahe-dstn-gmail`, which is also what marks it ultimately trusted.
-  signingkey = 3580D30F96EAAB15952CF5FA74E0FBE3F736B62D
+  # the SSH key in the Secure Enclave of this Mac; each signature asks for
+  # Touch ID. `./start.sh ssh-keys` of elaheh-dastan/keys makes the key and
+  # writes these values.
+  signingkey = ~/.ssh/id_ecdsa_sk
+
+[gpg]
+  format = ssh
+
+[gpg "ssh"]
+  program = ~/.local/bin/ssh-keygen-se
+  allowedSignersFile = ~/.ssh/allowed_signers
 
 [commit]
   gpgsign = true
