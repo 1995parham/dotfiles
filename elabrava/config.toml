@@ -132,6 +132,14 @@ paste_protection = true
 # layout's.
 option_as_alt = "left"
 
+[keybindings]
+# Your own keys, one per line: "chord" = "action". A binding comes
+# before the menus and the program, and it is a key by its place, so
+# it works with a Persian input source too.
+# Window > Show All Tabs, which macOS has on Shift-Command-\. By its
+# selector, as macOS changes the item's title while the tabs show.
+"cmd+s" = "menu:toggleTabOverview:"
+
 [links]
 # Hold ⌘ over a link to underline it, and ⌘-click to open it: an OSC 8
 # link a program writes, or an http, https, mailto or file URL in the
