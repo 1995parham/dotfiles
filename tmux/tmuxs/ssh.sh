@@ -3,7 +3,7 @@ set -e
 
 # The hosts of ~/.ssh/config and the files it includes, one for each Host line:
 # its first name that is not a pattern, as Elabrava's ⌘T lists them. A line
-# such as "Host death-star.home.1995parham.me 192.168.78.4" is one host.
+# such as "Host server.example.com 192.0.2.10" is one host.
 ssh_hosts() {
     local configs=("$HOME/.ssh/config") pattern
     while read -r _ pattern; do

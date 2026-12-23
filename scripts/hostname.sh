@@ -31,11 +31,9 @@ hostname_choices() {
         ;;
     *)
         printf '%s\n' \
-            "millennium-falcon:Millennium Falcon" \
             "pegasus:Pegasus" \
             "x-wing:X Wing" \
             "tie-fighter:Tie Fighter" \
-            "death-star:Death Star" \
             "galactica:Galactica" \
             "sandcrawler:Sandcrawler" \
             "tantive-iv:Tantive IV" \
