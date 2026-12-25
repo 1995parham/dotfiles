@@ -36,7 +36,3 @@ main_brew() {
     # zsh/zshrc and bash/bashrc put openjdk@21 on the PATH when it is installed
     require_brew openjdk@21 sbt gradle
 }
-
-main() {
-    require_mason jdtls
-}
