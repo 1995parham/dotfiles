@@ -21,7 +21,7 @@
 # Elabrava draws the icons with Symbols Nerd Font Mono.
 family = "Maple Mono"
 # The size of the text, in points.
-size = 11.0
+size = 10.0
 # A style of the family for the regular and italic text, such as
 # "Medium" or "Light"; bold text takes the family's Bold. Empty, or
 # a style the family does not have, is its Regular. The app carries
@@ -30,8 +30,9 @@ size = 11.0
 style = "Medium"
 # The height of a line, as a factor of the font's own: 1.1 puts a
 # tenth more space between the lines. From 1.0 to 2.0.
-# A tenth more, as Ghostty's adjust-cell-height = 10%.
-line_height = 1.1
+# No extra space, unlike Ghostty's adjust-cell-height = 10%: more rows
+# at a small size.
+line_height = 1.0
 # OpenType features of the family: "calt" turns one on, "-calt"
 # off, and "cv04=2" picks a value. The ligatures ("calt", "liga")
 # are off unless the list names them. Empty draws each letter on
