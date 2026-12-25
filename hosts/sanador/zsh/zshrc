@@ -1,0 +1,5 @@
+# sanador's own lines; zsh/zshrc reads this file at its end.
+
+# the login name here is parhamalvani, so name the profile whose main_parham
+# start.sh runs.
+export PROFILE=parham

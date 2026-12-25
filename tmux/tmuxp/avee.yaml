@@ -26,11 +26,11 @@ windows:
     - window_name: iaso 🧑‍⚕️
       layout: tiled
       start_directory: ~/Documents/Git/aveehealth/iaso
-      before_script: "pipx run uv sync --all-groups -U"
       shell_command_before:
           - "[ -d '.venv' ] && source .venv/bin/activate && reset"
       panes:
-          - pane
+          - shell_command:
+                - uv sync --all-groups && source .venv/bin/activate
           - pane
           - pane
           - shell_command:
