@@ -66,4 +66,5 @@
 	helper = 
 	helper = !gh auth git-credential
 [url "git@github.com:"]
-	insteadof = https://github.com/
+	# a fetch of a public repository needs no key, and so no Touch ID
+	pushInsteadOf = https://github.com/
