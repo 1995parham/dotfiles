@@ -1,0 +1,8 @@
+# the personal identity, which ~/.gitconfig includes for the personal repositories.
+# github.com is the work account in ~/.ssh/config, so the personal key needs a
+# socket of its own; with a shared one git signs in as whichever opened it first.
+[user]
+	email = parham.alvani@gmail.com
+	signingkey = ~/.ssh/id_ecdsa_sk_personal
+[core]
+	sshCommand = ssh -i ~/.ssh/id_ecdsa_sk_personal -o ControlPath=~/.ssh/sockets/personal-%n

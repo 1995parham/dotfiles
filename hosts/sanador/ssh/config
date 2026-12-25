@@ -1,0 +1,23 @@
+# ~/.ssh/config of sanador is a link to this file. this repository is public:
+# keep internal host names and addresses out of it.
+
+Host github.com
+    User git
+    IdentityFile ~/.ssh/id_ecdsa_sk
+    IdentitiesOnly yes
+    SecurityKeyProvider /usr/lib/ssh-keychain.dylib
+    # one Touch ID opens a connection for 4 hours; `ssh -O exit <host>` closes it
+    ControlMaster auto
+    ControlPath ~/.ssh/sockets/%n
+    ControlPersist 4h
+
+Host github-personal
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ecdsa_sk_personal
+    IdentitiesOnly yes
+    SecurityKeyProvider /usr/lib/ssh-keychain.dylib
+    # one Touch ID opens a connection for 4 hours; `ssh -O exit <host>` closes it
+    ControlMaster auto
+    ControlPath ~/.ssh/sockets/%n
+    ControlPersist 4h
