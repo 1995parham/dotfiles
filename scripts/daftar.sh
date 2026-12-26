@@ -108,3 +108,19 @@ main_parham() {
     # the vault is there only now on a new machine
     daftar_semantic_model
 }
+
+main_elaheh() {
+    local repos="${HOME}/Documents/Git/parham/parham-alvani"
+
+    # linker replaces what it finds, and a real folder here can hold notes that are not pushed.
+    if [[ -e "${HOME}/org" && ! -L "${HOME}/org" ]]; then
+        msg "${HOME}/org is not a link, move it away first" "error"
+        return 1
+    fi
+
+    clone git@github.com:parham-alvani/notes "${repos}"
+    linker "daftar" "${repos}/notes" "${HOME}/org"
+
+    # the vault is there only now on a new machine
+    daftar_semantic_model
+}
