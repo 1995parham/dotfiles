@@ -45,6 +45,11 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 	elif [ -x /usr/local/bin/brew ]; then
 		eval "$(/usr/local/bin/brew shellenv)"
 	fi
+elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+elif [ -x "$HOME/.linuxbrew/bin/brew" ]; then
+	# linuxbrew in the home folder, for a machine without sudo
+	eval "$("$HOME/.linuxbrew/bin/brew" shellenv)"
 fi
 
 # }}}

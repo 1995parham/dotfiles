@@ -1,0 +1,9 @@
+# shellcheck shell=bash
+# parham-dev has no sudo, so chsh cannot make linuxbrew's zsh the login shell
+# (it is not in /etc/shells). bash hands over to zsh instead, but only in the
+# top-level interactive shell: running `bash` from zsh still gives bash, and
+# NO_ZSH=1 keeps bash (e.g. `ssh -t parham-dev NO_ZSH=1 bash -l`).
+if [[ ${SHLVL:-1} -eq 1 ]] && [[ -z ${NO_ZSH:-} ]] && [[ -x ${HOMEBREW_PREFIX:-}/bin/zsh ]]; then
+    export SHELL="$HOMEBREW_PREFIX/bin/zsh"
+    exec "$SHELL" -l
+fi
