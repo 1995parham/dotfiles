@@ -75,7 +75,3 @@
 [include]
   path = ~/.config/git/alias.cfg
   path = ~/.config/git-private/secret.cfg
-
-# Last, so that it wins over the identity above.
-[includeIf "gitdir:~/Documents/Git/parham/rahacloud/"]
-  path = ~/.config/git/rahacloud.cfg
