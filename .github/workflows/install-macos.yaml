@@ -1,9 +1,29 @@
 ---
 # The macOS job has its own workflow: macOS arm64 runners often find no capacity
 # and the job fails after 15 minutes, which continue-on-error does not cover.
+# So a push runs it only when it changes what the job executes: when a step or a
+# script dependency is added below, add its files here. The weekly run finds what
+# a push does not, such as a change in Homebrew or a linked file that is gone.
 name: install-macos
 on:
     push:
+        paths:
+            - .github/workflows/install-macos.yaml
+            - start.sh
+            - install.sh
+            - scripts/lib/**
+            - scripts/brew.sh
+            - scripts/bash.sh
+            - scripts/env.sh
+            - scripts/fetch.sh
+            - scripts/zsh.sh
+            - bash/**
+            - zsh/**
+            - osx/paths
+    schedule:
+        # Monday, 04:17 UTC
+        - cron: "17 4 * * 1"
+    workflow_dispatch:
 
 # require_github_release (scripts/lib/github.sh) asks the GitHub API for the
 # latest release; without a token a shared runner often hits the hourly limit

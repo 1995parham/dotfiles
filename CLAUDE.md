@@ -718,6 +718,8 @@ CI (`.github/workflows/`):
   symlinks and that the required binaries are on `PATH`.
 - `install-macos.yaml` — the same on macos-latest, after `./start.sh -y brew` and `./start.sh -y bash`.
   It is a separate workflow because GitHub often has no free macOS runner, and that fails the run.
+  For the same reason a push starts it only when it changes a file in its `paths` list; it also runs weekly
+  and by hand (`gh workflow run install-macos.yaml`). A new step or script dependency needs its files in that list.
 
 Style: 4-space indent everywhere (`.editorconfig`), `#!/usr/bin/env bash` shebang, and code
 must be shellcheck-clean with `-x -o quote-safe-variables` since scripts rely on sourced library files.
