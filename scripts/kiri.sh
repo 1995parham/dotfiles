@@ -152,11 +152,7 @@ main() {
 }
 
 main_parham() {
-    if command -v gopass &>/dev/null; then
-        msg 'logging into Docker Hub'
-        if ! gopass show -o token/docker/cli | docker login --username 1995parham --password-stdin docker.io; then
-            msg 'failed to login to Docker Hub' 'error'
-            return 1
-        fi
-    fi
+    # No secret in this script: sign in once by hand. On a Mac the login stays
+    # in the Keychain (credsStore osxkeychain).
+    msg 'sign in to Docker Hub once: docker login --username 1995parham' 'notice'
 }

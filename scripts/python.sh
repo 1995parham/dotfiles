@@ -89,12 +89,7 @@ main() {
 }
 
 main_parham() {
-    msg 'setting pypi token on poetry'
-    if [[ "$(command -v gopass)" ]]; then
-        if ! pipx run poetry config pypi-token.pypi "$(gopass show -o token/pypi/publish)"; then
-            msg 'failed to set poetry pypi token' 'error'
-            return 1
-        fi
-        msg 'poetry pypi token configured successfully'
-    fi
+    # No secret in this script: poetry asks for the token and keeps it in the
+    # system keyring (the Keychain on a Mac).
+    msg 'to publish to PyPI, set the token once: poetry config http-basic.pypi __token__' 'notice'
 }

@@ -172,7 +172,6 @@ main() {
 }
 
 main_parham() {
-    if command -v gopass &>/dev/null; then
-        podman login --username 1995parham --password "$(gopass show -o token/docker/cli)" docker.io
-    fi
+    # No secret in this script: sign in once by hand.
+    msg 'sign in to Docker Hub once: podman login --username 1995parham docker.io' 'notice'
 }
