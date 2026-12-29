@@ -1,0 +1,4 @@
+# sanador's own lines; zsh/zprofile reads this file at its end.
+
+# the avee installer's claude code; first on PATH. it added this line to ~/.zprofile.
+export PATH="$HOME/.local/bin:$PATH" # Avee Claude Code

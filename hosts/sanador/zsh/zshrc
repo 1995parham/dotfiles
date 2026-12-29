@@ -3,3 +3,6 @@
 # the login name here is parhamalvani, so name the profile whose main_parham
 # start.sh runs.
 export PROFILE=parham
+
+# the avee installer's claude code; first on PATH. it added this line to ~/.zshrc.
+export PATH="$HOME/.local/bin:$PATH" # Avee Claude Code
