@@ -42,26 +42,18 @@ check_firefox_login() {
         return 0
     fi
 
-    msg 'firefox' "Profile '$profile_name' is not logged in" 'warn'
+    msg "Profile '$profile_name' is not logged in" 'warn'
 
-    # Check if gopass is available
-    if command -v gopass >/dev/null 2>&1; then
-        ok 'firefox' 'gopass is installed and available'
-        msg 'firefox' "Retrieve password with: gopass show -c <password-path>" 'notice'
-
-        # Ask user if they want to open Firefox to login
-        if yes_or_no 'firefox' "Would you like to open Firefox '$profile_name' profile to login?"; then
-            running 'firefox' "Opening Firefox with '$profile_name' profile..."
-            if [[ "$OSTYPE" == "darwin"* ]]; then
-                /Applications/Firefox.app/Contents/MacOS/firefox -P "$profile_name" &
-            else
-                firefox -P "$profile_name" &
-            fi
-            ok 'firefox' "Firefox opened. Please log in with your account"
+    # Ask user if they want to open Firefox to login; never open it unattended (-y)
+    if [[ "${yes_to_all:-0}" != 1 ]] &&
+        yes_or_no 'firefox' "Would you like to open Firefox '$profile_name' profile to login?"; then
+        running 'firefox' "Opening Firefox with '$profile_name' profile..."
+        if [[ "$OSTYPE" == "darwin"* ]]; then
+            /Applications/Firefox.app/Contents/MacOS/firefox -P "$profile_name" &
+        else
+            firefox -P "$profile_name" &
         fi
-    else
-        msg 'firefox' 'gopass is not installed' 'warn'
-        msg 'firefox' 'Install gopass for password management to enable login assistance' 'notice'
+        ok 'firefox' "Firefox opened. Please log in with your account"
     fi
 
     return 1
@@ -97,22 +89,22 @@ setup_firefox_policies() {
     fi
 
     if [[ ! -f "$policies_file" ]]; then
-        msg 'firefox' 'policies.json not found, skipping policies setup' 'warn'
+        msg 'policies.json not found, skipping policies setup' 'warn'
         return 0
     fi
 
     # Create distribution directory if it doesn't exist
     if ! sudo mkdir -p "$policies_dir"; then
-        msg 'firefox' 'Failed to create policies directory (sudo required)' 'error'
+        msg 'Failed to create policies directory (sudo required)' 'error'
         return 1
     fi
 
     # Copy policies.json to distribution directory
     if sudo cp "$policies_file" "$policies_dir/policies.json"; then
         ok 'firefox' 'Firefox policies installed successfully'
-        msg 'firefox' "Policies installed to: $policies_dir/policies.json"
+        msg "Policies installed to: $policies_dir/policies.json"
     else
-        msg 'firefox' 'Failed to install policies.json (sudo required)' 'error'
+        msg 'Failed to install policies.json (sudo required)' 'error'
         return 1
     fi
 
@@ -158,7 +150,7 @@ setup_firefox_profiles() {
 
     # Check if profiles already exist
     if grep -q "Name=main" "$profiles_ini" 2>/dev/null; then
-        msg 'firefox' "Profile 'main' already exists, skipping creation"
+        msg "Profile 'main' already exists, skipping creation"
     else
         running 'firefox' "Creating 'main' profile"
         "$firefox_bin" -CreateProfile "main $firefox_dir/$main_profile_path" -headless >/dev/null 2>&1
@@ -186,21 +178,20 @@ setup_firefox_profiles() {
             fi
             ok 'firefox' "'main' set as default profile"
         else
-            msg 'firefox' "Could not determine InstallHash, skipping default profile setup" 'warn'
+            msg "Could not determine InstallHash, skipping default profile setup" 'warn'
         fi
     fi
 
     # Configure each profile with user.js and FoxyProxy settings
-    export yes_to_all=1
-
+    # yes_to_all is set per copy, so that the login question below is still asked
     # Configure main profile
     local main_profile_dir="$firefox_dir/$main_profile_path"
     if [[ -d "$main_profile_dir" ]]; then
         running 'firefox' "Configuring main profile"
-        copycat 'firefox' "firefox/main.default.user.js" "$main_profile_dir/user.js" 'false'
+        yes_to_all=1 copycat 'firefox' "firefox/main.default.user.js" "$main_profile_dir/user.js" 'false'
 
         if [[ -f "$root_firefox/foxyproxy-settings.json" ]]; then
-            copycat 'firefox' "firefox/foxyproxy-settings.json" "$main_profile_dir/foxyproxy-settings.json" 'false'
+            yes_to_all=1 copycat 'firefox' "firefox/foxyproxy-settings.json" "$main_profile_dir/foxyproxy-settings.json" 'false'
         fi
 
         check_firefox_login "$firefox_dir" "$main_profile_path" "main" || true

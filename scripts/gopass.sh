@@ -37,6 +37,33 @@ main_brew() {
 
 main_pacman() {
     require_pacman gopass gopass-jsonapi
+
+    gopass-chrome-host
+}
+
+# register the gopass-jsonapi native host with the Chrome versions installed.
+gopass-chrome-host() {
+    local found=false
+
+    if command -v google-chrome-stable &>/dev/null; then
+        found=true
+        msg 'install gopass-jsonapi native host for google chrome'
+        gopass-jsonapi configure --browser chrome ||
+            msg 'the native host for google chrome was not installed' 'error'
+    fi
+
+    if command -v google-chrome-beta &>/dev/null; then
+        found=true
+        msg 'install gopass-jsonapi native host for google chrome beta'
+        gopass-jsonapi configure --browser chrome \
+            --path ~/.config/google-chrome-beta \
+            --manifest-path ~/.config/google-chrome-beta/NativeMessagingHosts/com.justwatch.gopass.json ||
+            msg 'the native host for google chrome beta was not installed' 'error'
+    fi
+
+    if [[ "${found}" == false ]]; then
+        msg 'google chrome is not installed; run ./start.sh gopass again after installing it' 'notice'
+    fi
 }
 
 gopass-upstall() {

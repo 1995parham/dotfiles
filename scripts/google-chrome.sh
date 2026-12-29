@@ -22,28 +22,11 @@ main_brew() {
     require_brew_cask google-chrome
     require_brew defaultbrowser
 
-    # gopass-jsonapi configure would replace the manifest of the puente host,
-    # which the gopass script writes for every browser with a profile.
-    if [[ "$(command -v puente-setup)" ]]; then
-        msg 'the puente host is registered by ./start.sh gopass' 'notice'
-    elif [[ "$(command -v gopass-jsonapi)" ]]; then
-        msg 'install gopass-jsonapi native host for google chrome'
-        gopass-jsonapi configure --browser chrome
-    fi
-
     defaultbrowser chrome
 }
 
 main_pacman() {
     require_aur google-chrome-beta google-chrome
-
-    if [[ "$(command -v gopass-jsonapi)" ]]; then
-        msg 'install gopass-jsonapi native host for google chrome'
-        gopass-jsonapi configure --browser chrome
-
-        msg 'install gopass-jsonapi native host for google chrome beta'
-        gopass-jsonapi configure --browser chrome --path ~/.config/google-chrome-beta --manifest-path ~/.config/google-chrome-beta/NativeMessagingHosts/com.justwatch.gopass.json
-    fi
 
     msg 'set default browser using xdg-settings'
     bash xdg-settings set default-web-browser google-chrome.desktop
