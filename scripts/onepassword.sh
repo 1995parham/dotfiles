@@ -13,12 +13,6 @@ usage() {
     '
 }
 
-pre_main() {
-    # op signs in through the desktop app, with Touch ID or the system's
-    # authentication; the app has no command for this setting.
-    msg "in 1Password, turn on Settings > Developer > Integrate with 1Password CLI, then run: op vault list" "notice"
-}
-
 main_pacman() {
     # the AUR package checks the download against 1Password's signing key,
     # which makepkg needs in the user's keyring first.
