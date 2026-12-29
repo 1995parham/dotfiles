@@ -36,7 +36,7 @@ main_parham() {
     msg '(stable): personal profiles'
     msg ''
     msg 'Profile 1 (main): parham.alvani@gmail.com - Parham'
-    msg 'Profile 2 (perosnal): 1995parham@gmail.com - Parham'
+    msg 'Profile 2 (personal): 1995parham@gmail.com - Parham'
     msg 'Profile 3 (google voice): reesemayfield1@gmail.com - Parham'
 
     msg '(beta): working profiles'
