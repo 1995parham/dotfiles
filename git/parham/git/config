@@ -48,7 +48,7 @@
 [include]
   path = ~/.config/git/elahe.cfg
   path = ~/.config/git/alias.cfg
-  path = ~/.config/git-private/secret.cfg
+  path = ~/.config/git-signing/config
 
 [includeIf "gitdir:~/org/"]
   path = ~/.config/git/org.cfg
