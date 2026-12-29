@@ -22,14 +22,18 @@ main_brew() {
     require_brew_cask google-chrome
     require_brew defaultbrowser
 
-    defaultbrowser chrome
+    if yes_or_no 'google-chrome' 'make google chrome the default browser?'; then
+        defaultbrowser chrome
+    fi
 }
 
 main_pacman() {
     require_aur google-chrome-beta google-chrome
 
-    msg 'set default browser using xdg-settings'
-    bash xdg-settings set default-web-browser google-chrome.desktop
+    if yes_or_no 'google-chrome' 'make google chrome the default browser?'; then
+        msg 'set default browser using xdg-settings'
+        bash xdg-settings set default-web-browser google-chrome.desktop
+    fi
 }
 
 main_parham() {
