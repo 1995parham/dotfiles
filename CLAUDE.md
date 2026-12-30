@@ -14,7 +14,6 @@ dotfiles/
 ├── scripts/               # setup scripts, one per module (see below)
 ├── hosts/<host>/          # host-specific overrides (scripts + configs)
 ├── bin/bin/               # personal scripts, linked to ~/bin by install.sh
-├── companies/             # logos/assets used by prompts and configs
 ├── conf/                  # small configs without their own directory (htop, aria2, ...)
 ├── <module>/              # one directory per tool: zsh, git, tmux, ghostty, starship, ...
 ├── .github/workflows/     # CI: install.yaml, install-macos.yaml + sh-lint.yaml

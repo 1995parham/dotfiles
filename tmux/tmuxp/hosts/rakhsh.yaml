@@ -24,7 +24,7 @@ windows:
       start_directory: ~/Downloads
       panes:
           - shell_command:
-                - ~/.config/tmuxs/visible.sh && chafa $DOTFILES_ROOT/companies/rakhsh.png --size 80 --clear
+                - ~/.config/tmuxs/visible.sh && chafa $DOTFILES_ROOT/hosts/rakhsh/rakhsh.png --size 80 --clear
           - pane
           - pane
           - pane
