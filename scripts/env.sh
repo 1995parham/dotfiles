@@ -260,7 +260,6 @@ main_brew() {
         watch
     )
     local brew_cask_packages=(
-        muzzle
         the-unarchiver
         KeepingYouAwake
         maccy
