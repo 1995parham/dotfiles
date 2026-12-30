@@ -1,0 +1,43 @@
+---
+# the personal Mac: there is no dijo here, and nothing of a company.
+session_name: Main
+windows:
+    - window_name: dotfiles 🔨
+      layout: tiled
+      panes:
+          - start_directory: ~/dotfiles
+            focus: true
+            shell_command:
+                - tmux resize-pane -Z
+                - git pull origin main &> /dev/null
+                - fastfetch
+          - start_directory: ~/.config/nvim/
+            shell_command:
+                - git pull origin main &> /dev/null
+                - figlet 'I love neovim' | lolcat -S 57
+          - start_directory: ~/Documents/Git/parham/1995parham/keys
+            shell_command:
+                - git pull origin main &> /dev/null
+                - figlet 'Keep your love life private' | lolcat -S 57
+
+    - window_name: scratch 📝
+      layout: tiled
+      start_directory: ~/Downloads
+      focus: true
+      panes:
+          - shell_command:
+                - ~/.config/tmuxs/visible.sh && chafa $DOTFILES_ROOT/hosts/tie-fighter/tie-fighter.png --size 80 --clear
+          - focus: true
+          - pane
+          - pane
+
+    - window_name: life 🐼
+      layout: tiled
+      panes:
+          - start_directory: ~/org
+            shell_command:
+                - git pull origin main &> /dev/null
+                - figlet 'Take note' | lolcat -S 57
+          - start_directory: ~/org
+          - start_directory: ~/org
+          - start_directory: ~/org
