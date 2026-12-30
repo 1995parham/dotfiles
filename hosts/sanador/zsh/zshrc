@@ -6,3 +6,11 @@ export PROFILE=parham
 
 # the avee installer's claude code; first on PATH. it added this line to ~/.zshrc.
 export PATH="$HOME/.local/bin:$PATH" # Avee Claude Code
+
+# aws-vault {{{
+
+# keep credentials in the macOS keychain and unlock it with touch id
+export AWS_VAULT_BACKEND=keychain
+export AWS_VAULT_BIOMETRICS=true
+
+# }}}
