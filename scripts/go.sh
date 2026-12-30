@@ -59,9 +59,6 @@ main() {
     # go_env GOPROXY "https://goproxy.io,goproxy.cn,direct" # Chinese mirrors
     # go_env GOSUMDB "sum.golang.org"                       # Use official Go checksum database
 
-    go_env GONOSUMDB "gitlab.snapp.ir"
-    go_env GOPRIVATE "gitlab.snapp.ir"
-
     # Alternative GOPROXY configurations (uncomment if needed):
     # go_env GOPROXY "direct"  # Direct access only (no proxy)
     # go_env GOPROXY "https://goproxy.io,goproxy.cn,direct"  # Chinese mirrors

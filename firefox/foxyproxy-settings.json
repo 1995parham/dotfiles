@@ -38,12 +38,6 @@
           "title": "Bitbarg",
           "pattern": "*bitbarg.app",
           "active": true
-        },
-        {
-          "type": "wildcard",
-          "title": "Snapp",
-          "pattern": "*snapp.cab",
-          "active": true
         }
       ],
       "exclude": [],

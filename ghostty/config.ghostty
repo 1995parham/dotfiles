@@ -136,18 +136,6 @@ keybind = cmd+s=toggle_quick_terminal
 keybind = cmd+alt+i=inspector:toggle
 
 # ===========================================================================
-# Command palette (cmd+shift+p)
-# ===========================================================================
-
-# Snapp DC VPN: types `snapp-vpn <command>` (keys repo, bash/aliases/snapp.sh)
-# into the focused terminal and runs it. Use at a shell prompt only: an editor
-# gets plain keys. The tmux status line shows the state: 🚕 🟢 when
-# gitlab.snapp.ir answers, 🚕 🟡 while ISE posture holds the tunnel.
-command-palette-entry = title:"Snapp VPN: Connect",description:"Connect and wait for ISE posture.",action:"text:snapp-vpn connect\\r"
-command-palette-entry = title:"Snapp VPN: Disconnect",description:"Close the tunnel.",action:"text:snapp-vpn disconnect\\r"
-command-palette-entry = title:"Snapp VPN: Status",description:"Tunnel state and GitLab reachability.",action:"text:snapp-vpn status\\r"
-
-# ===========================================================================
 # Not in Ghostty
 # ===========================================================================
 #
@@ -155,8 +143,7 @@ command-palette-entry = title:"Snapp VPN: Status",description:"Tunnel state and 
 # status lines (tmux/tmux/status-bar.conf):
 #   - the Jalali date and the world clocks   bin/bin/worldclock.sh
 #   - the battery                            bin/bin/battery.sh
-#   - the VPN badges, Snapp included         tmux/tmux/platform-macos.conf,
-#                                            bin/bin/snapp-vpn-badge.sh
+#   - the VPN badges                         tmux/tmux/platform-macos.conf
 #
 # No replacement:
 #   - bidi: Ghostty draws right-to-left text in logical order, so Farsi reads

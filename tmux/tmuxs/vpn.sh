@@ -3,19 +3,14 @@
 #
 # It lists each VPN this machine has with its state, and the action that
 # changes it: the house split (the always-on sing-box daemon of the keys repo,
-# Iranian addresses through the house), the Snapp DC VPN (Cisco Secure Client)
-# and every VPN that has a script in ~/.config/vpn.d. The action runs here in the
-# popup, because each one can ask for something: sudo for the house split,
-# a password for Snapp, a browser login for another. The status line shows the
-# result (tunnel-badge.sh, snapp-vpn-badge.sh, vpn-badges.sh).
-#
-# snapp-vpn is a shell function from the keys repo (bash/aliases), so it runs in
-# an interactive zsh, which loads it.
+# Iranian addresses through the house) and every VPN that has a script in
+# ~/.config/vpn.d. The action runs here in the popup, because each one can ask
+# for something: sudo for the house split, a browser login for another. The
+# status line shows the result (tunnel-badge.sh, vpn-badges.sh).
 set -u
 
 keys="${KEYS_ROOT:-$HOME/Documents/Git/parham/1995parham/keys}"
 sb_profile="$keys/vpn/home/sing-box/sb-profile.sh"
-cisco=/opt/cisco/secureclient/bin/vpn
 
 entries=()
 
@@ -25,14 +20,6 @@ if [[ -r "$sb_profile" ]] && command -v launchctl >/dev/null 2>&1; then
         entries+=("house split   up     → disconnect	bash '$sb_profile' down")
     else
         entries+=("house split   down   → connect	bash '$sb_profile' up")
-    fi
-fi
-
-if [[ -x "$cisco" ]]; then
-    if "$cisco" state 2>/dev/null | grep -q 'state: Connected'; then
-        entries+=("snapp         up     → disconnect	zsh -ic 'snapp-vpn disconnect'")
-    else
-        entries+=("snapp         down   → connect	zsh -ic 'snapp-vpn connect'")
     fi
 fi
 

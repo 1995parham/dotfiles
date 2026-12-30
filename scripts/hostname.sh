@@ -36,8 +36,7 @@ hostname_choices() {
             "tie-fighter:Tie Fighter" \
             "galactica:Galactica" \
             "sandcrawler:Sandcrawler" \
-            "tantive-iv:Tantive IV" \
-            "cab-46613390:Snapp system name"
+            "tantive-iv:Tantive IV"
         ;;
     esac
 }
