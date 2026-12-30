@@ -1,1 +1,4 @@
-tmux/tmuxp/main.yaml
+# main.yaml is this host's layout, and an employer's own keys repository links
+# its layouts here; only the layouts of this repository are tracked.
+tmux/tmuxp/*.yaml
+!tmux/tmuxp/learning.yaml
