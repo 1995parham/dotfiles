@@ -33,3 +33,28 @@ main_brew() {
 main() {
     return 0
 }
+
+main_parham() {
+    local data="$HOME/.local/share/dijo"
+
+    # an empty directory, from main_brew or the first run of dijo, is in the way
+    # of the clone. rmdir leaves a directory that has files in it.
+    if [[ ! -e "$data/.git" ]]; then
+        rmdir "$data/archive" 2>/dev/null || true
+        rmdir "$data" 2>/dev/null || true
+
+        if [[ -d "$data" ]]; then
+            msg "$data has habits that are not in git, move them away to clone parham-alvani/habits" "error"
+            return 1
+        fi
+    fi
+
+    clone "git@github.com:parham-alvani/habits" "$HOME/.local/share" "dijo"
+
+    # clone reports a failure but does not return it
+    if [[ ! -e "$data/.git" ]]; then
+        mkdir -p "$data"
+        msg "could not clone parham-alvani/habits" "error"
+        return 1
+    fi
+}
