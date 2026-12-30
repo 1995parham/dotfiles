@@ -28,13 +28,6 @@ from_github() {
     clone "git@github.com:$repo" "$path"
 }
 
-group_learning() {
-    group "learn new things from github"
-
-    from_github "learning" "rlabbe/Kalman-and-Bayesian-Filters-in-Python"
-    from_github "learning" 'teivah/100-go-mistakes'
-}
-
 group_nice_to_have() {
     group "good to have these projects from github"
 
@@ -50,6 +43,5 @@ main_brew() {
 }
 
 main() {
-    group_learning
     group_nice_to_have
 }
