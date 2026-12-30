@@ -9,7 +9,6 @@ echo "create directory structure"
 mkdir "$HOME/Documents"
 mkdir "$HOME/Downloads"
 mkdir -p "$HOME/Documents/Git/$USER"
-mkdir -p "$HOME/Documents/Git/others"
 
 echo "clone https://github.com/1995parham/dotfiles"
 cd "$HOME" || exit
