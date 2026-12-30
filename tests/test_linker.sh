@@ -742,7 +742,9 @@ test_copycat_dangerous_destination() {
     local source_file="testfile.txt"
     echo "test" >"${test_root_dir}/${source_file}"
 
-    if copycat "test" "${source_file}" "/etc/passwd" "false" 2>/dev/null; then
+    # HOME is the fake one of the sandbox. never name a real system file here: only the
+    # permissions of the user would protect it, and copycat lets a file in /etc pass.
+    if copycat "test" "${source_file}" "${HOME}" "false" 2>/dev/null; then
         message "test" "copycat accepted dangerous destination" "error"
         cleanup_test_env
         return 1
