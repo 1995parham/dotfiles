@@ -286,7 +286,7 @@ blink = true
 # Elabrava > Secure Keyboard Entry turns it on or off until you quit.
 secure_input = false
 # Turn it on by itself while the tab in front asks for a password
-# (sudo, ssh, gopass, read -s: the terminal does not echo but reads
+# (sudo, ssh, read -s: the terminal does not echo but reads
 # line by line). A lock shows in the tab's title meanwhile.
 auto_secure_input = true
 
