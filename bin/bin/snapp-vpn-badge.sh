@@ -13,11 +13,10 @@
 # green (#d2fc9e) or yellow (#ffd27f). tmux reads the #[...] styles in the
 # output of #(...).
 #
-# The taxi stands for the ride company and IR for Iran; Baly, in Iraq, is
-# "🚕 IQ" in baly-vpn-badge.sh. The taxi is one codepoint that terminals draw
-# two cells wide, and the country is two letters, not the flag emoji, so the
-# right-aligned line does not wrap (see tunnel-badge.sh for what a
-# two-codepoint flag does).
+# The taxi stands for the ride company and IR for Iran. The taxi is one
+# codepoint that terminals draw two cells wide, and the country is two letters,
+# not the flag emoji, so the right-aligned line does not wrap (see
+# tunnel-badge.sh for what a two-codepoint flag does).
 #
 # The tunnel test reads the routing table, not `vpn state`: the Cisco CLI takes
 # about 2.5 s to answer, and netstat needs no root and returns at once. The

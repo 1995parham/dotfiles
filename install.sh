@@ -83,8 +83,12 @@ install-tmux() {
 
     # main.yaml is this host's Main layout. The layouts of every host are in
     # hosts/, a folder tmuxp and Elabrava's ⌘T do not list, so only main shows.
+    # A work laptop's layout is in the employer's own keys repository, which
+    # links main.yaml to it with an absolute path; that link stays.
     local host="${HOSTNAME%%.*}"
-    if [ -f "$root/tmux/tmuxp/hosts/$host.yaml" ]; then
+    if [[ "$(readlink "$root/tmux/tmuxp/main.yaml")" == /* && -e "$root/tmux/tmuxp/main.yaml" ]]; then
+        return 0
+    elif [ -f "$root/tmux/tmuxp/hosts/$host.yaml" ]; then
         ln -sfn "hosts/$host.yaml" "$root/tmux/tmuxp/main.yaml"
     else
         ln -sfn "hosts/_default.yaml" "$root/tmux/tmuxp/main.yaml"

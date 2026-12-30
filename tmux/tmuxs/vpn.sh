@@ -4,19 +4,18 @@
 # It lists each VPN this machine has with its state, and the action that
 # changes it: the house split (the always-on sing-box daemon of the keys repo,
 # Iranian addresses through the house), the Snapp DC VPN (Cisco Secure Client)
-# and the Baly VPN (OpenVPN Connect with Google SSO). The action runs here in the
+# and every VPN that has a script in ~/.config/vpn.d. The action runs here in the
 # popup, because each one can ask for something: sudo for the house split,
-# gopass for Snapp, a browser login for Baly. The status line shows the
-# result (tunnel-badge.sh, snapp-vpn-badge.sh, baly-vpn-badge.sh).
+# a password for Snapp, a browser login for another. The status line shows the
+# result (tunnel-badge.sh, snapp-vpn-badge.sh, vpn-badges.sh).
 #
-# snapp-vpn and baly-vpn are shell functions from the keys repo
-# (bash/aliases), so they run in an interactive zsh, which loads them.
+# snapp-vpn is a shell function from the keys repo (bash/aliases), so it runs in
+# an interactive zsh, which loads it.
 set -u
 
 keys="${KEYS_ROOT:-$HOME/Documents/Git/parham/1995parham/keys}"
 sb_profile="$keys/vpn/home/sing-box/sb-profile.sh"
 cisco=/opt/cisco/secureclient/bin/vpn
-baly_app="/Applications/OpenVPN Connect/OpenVPN Connect.app"
 
 entries=()
 
@@ -37,13 +36,14 @@ if [[ -x "$cisco" ]]; then
     fi
 fi
 
-if [[ -d "$baly_app" ]]; then
-    if scutil --nc status vpn.baly.iq 2>/dev/null | grep -qx 'Connected'; then
-        entries+=("baly          up     → disconnect	zsh -ic 'baly-vpn disconnect'")
-    else
-        entries+=("baly          down   → connect	zsh -ic 'baly-vpn connect'")
-    fi
-fi
+# A VPN of an employer lives in that employer's own keys repository, which links
+# a script here. `<script> menu` prints an entry in the form used above.
+for script in "${XDG_CONFIG_HOME:-$HOME/.config}"/vpn.d/*.sh; do
+    [[ -x "$script" ]] || continue
+    while IFS= read -r entry; do
+        [[ -n "$entry" ]] && entries+=("$entry")
+    done < <("$script" menu 2>/dev/null)
+done
 
 if ((${#entries[@]} == 0)); then
     echo "no VPN is set up on this machine"

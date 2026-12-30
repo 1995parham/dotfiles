@@ -140,16 +140,10 @@ user_alias = "parham"
 context_alias = "$region-$site"
 
 [[kubernetes.contexts]]
-context_pattern = ".*api-okd-eu-central-1-cloud-baly-app:6443.*"
+context_pattern = ".*api-(?P<name>[\\w]+)-(?P<region>[a-z]+-[a-z]+-[\\d])-cloud-.+:6443.*"
 user_pattern = ".*(parham\\.alvani|alvani\\.parham).*"
 user_alias = "parham"
-context_alias = "pirouz"
-
-[[kubernetes.contexts]]
-context_pattern = ".*api-turan-eu-north-1-cloud-baly-app:6443.*"
-user_pattern = ".*(parham\\.alvani|alvani\\.parham).*"
-user_alias = "parham"
-context_alias = "turan"
+context_alias = "$name"
 
 [[kubernetes.contexts]]
 context_pattern = "arn:aws:eks:(?P<region>[\\w-]+):[\\d]+:cluster/(?P<name>.*)"
