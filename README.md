@@ -85,8 +85,6 @@ This repository provides configurations for 65+ tools and applications, organize
 
 ### Productivity
 
-- **Calendar**: khal (calendar)
-- **Contacts**: khard (contacts)
 - **Time Tracking**: wakatime
 - **Screenshots**: Configuration scripts
 

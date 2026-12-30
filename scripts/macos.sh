@@ -360,13 +360,13 @@ main_brew() {
     # without needing to search for settings or guess at paths.
 
     msg
-    msg 'Setup an internet account for xandikos for Calendar and Contacts' 'notice'
+    msg 'Add your Google account for Calendar and Contacts' 'notice'
     msg '  1. Open System Settings > Internet Accounts' 'info'
     msg '  2. Click "Add Account..." button' 'info'
-    msg '  3. Select "Add Other Account..." at the bottom' 'info'
-    msg '  4. Choose "CalDAV account" for Calendar or "CardDAV account" for Contacts' 'info'
-    msg '  5. Enter your xandikos server details (server address, username, password)' 'info'
-    msg '  6. Repeat steps 3-5 for the other service if needed' 'info'
+    msg '  3. Select "Google" and sign in from the browser' 'info'
+    msg '  4. Turn on "Contacts" and "Calendars", and turn off what you do not need (Mail, Notes)' 'info'
+    msg '  5. In Contacts > Settings > General, set "Default Account" to Google, so new contacts go there' 'info'
+    msg '  6. In Calendar > Settings > General, set "Default Calendar" to one of Google' 'info'
     msg '  Quick command to open settings: open "x-apple.systempreferences:com.apple.Internet-Accounts"' 'info'
     yes_or_no "macos" 'Did you do it?'
 

@@ -3,7 +3,6 @@
 stable_folders=(
     "$HOME/Downloads"
     "$HOME/Downloads/Telegram Desktop"
-    "$HOME/Downloads/xandikos"
     "$HOME/Downloads/handy"
     "$HOME/Downloads/upkeep"
 )

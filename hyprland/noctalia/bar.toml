@@ -90,7 +90,7 @@ widget_spacing = 8
 
     [[bar.bottom.capsule_group]]
     id = "dates"
-    members = [ "date", "jdate", "khal" ]
+    members = [ "date", "jdate" ]
     fill = "#111111"
     foreground = "#ffa500"
     opacity = 0.9
@@ -303,15 +303,6 @@ cmd = "jdate +'%d %B %Y'"
 interval = 1
 interval_units = "3600"
 ok_glyph = "calendar"
-hide_on_error = true
-
-# custom/khal: today's first event, the week in the tooltip
-[widget.khal]
-type = "tordex/stdout:bar"
-cmd = "~/.config/noctalia/scripts/khal.sh"
-interval = 5
-interval_units = "60"
-json = true
 hide_on_error = true
 
 # custom/love#relationship and #birthday (#departure has no case in
