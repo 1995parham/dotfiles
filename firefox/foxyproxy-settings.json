@@ -26,20 +26,7 @@
       "pac": "",
       "pacString": "",
       "proxyDNS": true,
-      "include": [
-        {
-          "type": "wildcard",
-          "title": "Bitbarg",
-          "pattern": "*bitbarg.dev",
-          "active": true
-        },
-        {
-          "type": "wildcard",
-          "title": "Bitbarg",
-          "pattern": "*bitbarg.app",
-          "active": true
-        }
-      ],
+      "include": [],
       "exclude": [],
       "tabProxy": []
     },
