@@ -13,8 +13,6 @@ usage() {
   '
 }
 
-export additionals=("iamb")
-
 main_pacman() {
     require_pacman element-desktop
 }
