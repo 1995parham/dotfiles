@@ -45,3 +45,11 @@ windows:
             shell_command:
                 - git pull origin main &> /dev/null
                 - figlet 'Stick to your habits' | lolcat -S 57
+
+    # Claude Code on the phone, for the notes. caffeinate keeps the Mac awake on
+    # AC power only; the server stops after a long time without a network.
+    - window_name: remote 📱
+      start_directory: ~/org
+      panes:
+          - shell_command:
+                - until caffeinate -s claude remote-control --name org; do sleep 60; done
