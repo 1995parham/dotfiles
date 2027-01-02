@@ -262,7 +262,6 @@ main_brew() {
     local brew_cask_packages=(
         KeepingYouAwake
         maccy
-        pearcleaner
     )
     local brew_replace='(
         [ncat]="nmap"
