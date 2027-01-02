@@ -13,7 +13,7 @@ switch (uname)
 end
 
 # keep PATH in sync with the zsh/bash setup; only add dirs that exist.
-for dir in $HOME/bin $HOME/.local/bin $HOME/.cargo/bin $HOME/.pixi/bin
+for dir in $HOME/bin $HOME/.local/bin $HOME/.cargo/bin $HOME/.blood/bin $HOME/.pixi/bin
     test -d $dir; and fish_add_path $dir
 end
 

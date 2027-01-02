@@ -58,6 +58,7 @@ path+=(
 	$HOME/bin(N-/)
 	$HOME/.local/bin(N-/)
 	$HOME/.cargo/bin(N-/)
+	$HOME/.blood/bin(N-/)
 	$HOME/.pixi/bin(N-/)
 )
 

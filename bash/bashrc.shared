@@ -102,6 +102,11 @@ if [ -d "$HOME/.cargo/bin" ]; then
     export PATH="$HOME/.cargo/bin:$PATH"
 fi
 
+# set PATH so it includes the blood toolchain if it exists
+if [ -d "$HOME/.blood/bin" ]; then
+    export PATH="$HOME/.blood/bin:$PATH"
+fi
+
 # dircolors for having colorful ls (specially required for osx)
 if [ -f "$HOME/.dircolors" ]; then
     if command -v dircolors &>/dev/null; then
